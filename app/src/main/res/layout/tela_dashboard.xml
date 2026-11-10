@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espaco_24">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Texto.Pulso.Corpo.Secundario"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/saudacao_dashboard" />
+
+                    <TextView
+                        style="@style/Texto.Pulso.Titulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/nome_professor" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Texto.Pulso.Corpo"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/fundo_circulo_azul"
+                    android:fontFamily="@font/jakarta_bold"
+                    android:gravity="center"
+                    android:text="@string/iniciais_professor"
+                    android:textColor="@color/anil" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Texto.Pulso.Secao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_24"
+                android:text="@string/suas_aulas_do_dia"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_8"
+                android:background="@drawable/fundo_caixa"
+                android:orientation="vertical">
+
+                <include
+                    android:id="@+id/aulaFuncional"
+                    layout="@layout/item_linha_recibo" />
+
+                <include
+                    android:id="@+id/aulaLutas"
+                    layout="@layout/item_linha_recibo" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/bannerIndisponivel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_16"
+                android:background="@drawable/fundo_banner_erro"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/espaco_8"
+                android:paddingStart="@dimen/espaco_16"
+                android:paddingEnd="@dimen/espaco_8"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/icone_pequeno"
+                    android:layout_height="@dimen/icone_pequeno"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/icone_desconectado"
+                    app:tint="@color/erro" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espaco_16"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Texto.Pulso.Corpo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/jakarta_semibold"
+                        android:text="@string/indicadores_indisponiveis"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        style="@style/Texto.Pulso.Legenda"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/jakarta_regular"
+                        android:text="@string/indicadores_indisponiveis_texto" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/botaoTentar"
+                    style="@style/Texto.Pulso.Link"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/espaco_8"
+                    android:text="@string/tentar" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/indicadores"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espaco_16"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/indicadorUsuarios"
+                        layout="@layout/item_indicador"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/espaco_8"
+                        android:layout_weight="1" />
+
+                    <include
+                        android:id="@+id/indicadorAparelhos"
+                        layout="@layout/item_indicador"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/espaco_8"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <include
+                    android:id="@+id/indicadorAulas"
+                    layout="@layout/item_indicador"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espaco_16" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Componente.Pulso.Cartao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espaco_16">
+
+                    <LinearLayout
+                        android:id="@+id/listaServicos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/espaco_16">
+
+                        <TextView
+                            style="@style/Texto.Pulso.Corpo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jakarta_semibold"
+                            android:text="@string/servicos_mais_procurados" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/erroIndicadores"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/espaco_48"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:background="@drawable/fundo_circulo_azul"
+                    android:importantForAccessibility="no"
+                    android:padding="26dp"
+                    android:src="@drawable/icone_desconectado"
+                    app:tint="@color/anil" />
+
+                <TextView
+                    style="@style/Texto.Pulso.Secao"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espaco_16"
+                    android:gravity="center"
+                    android:text="@string/erro_indicadores" />
+
+                <TextView
+                    style="@style/Texto.Pulso.Corpo.Secundario"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espaco_8"
+                    android:gravity="center"
+                    android:text="@string/erro_indicadores_texto" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/botaoTentarNovamente"
+                    style="@style/Componente.Pulso.Botao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/espaco_16"
+                    android:layout_marginTop="@dimen/espaco_24"
+                    android:text="@string/tentar_novamente" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navegacao"
+        style="@style/Componente.Pulso.Navegacao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/menu_navegacao_admin" />
+</LinearLayout>

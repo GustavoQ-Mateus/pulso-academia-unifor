@@ -1,0 +1,16 @@
+<resources>
+    <string name="saudacao_dashboard">Bom dia,</string>
+    <string name="nome_professor">Ronnison</string>
+    <string name="suas_aulas_do_dia">Suas aulas do dia</string>
+    <string name="usuarios">USUÁRIOS</string>
+    <string name="aparelhos">APARELHOS</string>
+    <string name="total_de_aulas">TOTAL DE AULAS</string>
+    <string name="servicos_mais_procurados">Serviços mais procurados</string>
+    <string name="indicadores_indisponiveis">Indicadores indisponíveis</string>
+    <string name="indicadores_indisponiveis_texto">Mostrando as aulas salvas. Os números do mês não carregaram.</string>
+    <string name="erro_indicadores">Não foi possível carregar os indicadores</string>
+    <string name="erro_indicadores_texto">Verifique sua conexão ou tente novamente em instantes.</string>
+
+    <string name="aba_usuarios">Usuários</string>
+    <string name="aba_exercicios">Exercícios</string>
+</resources>

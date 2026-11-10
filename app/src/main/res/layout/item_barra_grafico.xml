@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:gravity="bottom|center_horizontal"
+    android:orientation="vertical">
+
+    <View
+        android:id="@+id/barra"
+        android:layout_width="24dp"
+        android:layout_height="0dp"
+        android:background="@drawable/fundo_quadrado_anil" />
+
+    <TextView
+        android:id="@+id/textoDia"
+        style="@style/Texto.Pulso.Legenda"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_8"
+        android:fontFamily="@font/jakarta_regular" />
+</LinearLayout>

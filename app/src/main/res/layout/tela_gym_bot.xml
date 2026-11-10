@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/espaco_4"
+        android:paddingVertical="@dimen/espaco_8">
+
+        <ImageButton
+            android:id="@+id/botaoVoltar"
+            android:layout_width="@dimen/toque_minimo"
+            android:layout_height="@dimen/toque_minimo"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/voltar"
+            android:src="@drawable/icone_seta_esquerda" />
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/fundo_circulo_anil"
+            android:importantForAccessibility="no"
+            android:padding="10dp"
+            android:src="@drawable/icone_robo"
+            app:tint="@color/branco" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/jakarta_bold"
+                android:text="@string/gym_bot_nome" />
+
+            <TextView
+                android:id="@+id/textoStatus"
+                style="@style/Texto.Pulso.Legenda"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/jakarta_regular"
+                android:text="@string/sempre_disponivel" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/borda" />
+
+    <ScrollView
+        android:id="@+id/rolagem"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/listaMensagens"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/espaco_16"
+            android:paddingBottom="@dimen/espaco_16" />
+    </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/borda" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="@dimen/espaco_8"
+        android:paddingStart="@dimen/espaco_16"
+        android:paddingEnd="@dimen/espaco_16">
+
+        <EditText
+            android:id="@+id/campoMensagem"
+            style="@style/Texto.Pulso.Corpo"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/toque_minimo"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/digite_mensagem"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
+            android:textColorHint="@color/texto_secundario" />
+
+        <ImageButton
+            android:id="@+id/botaoEnviar"
+            android:layout_width="@dimen/toque_minimo"
+            android:layout_height="@dimen/toque_minimo"
+            android:background="@drawable/fundo_circulo_anil"
+            android:contentDescription="@string/enviar"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icone_enviar"
+            app:tint="@color/branco" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,30 @@
+<resources>
+    <string name="permitir_localizacao">Permitir acesso à localização</string>
+    <string name="permitir_localizacao_texto">O Pulso usa o GPS para desenhar seu percurso pelo campus e calcular distância, ritmo e calorias.</string>
+    <string name="rota_tempo_real">Rota traçada em tempo real no mapa</string>
+    <string name="usado_durante_corrida">Usado só enquanto a corrida estiver ativa</string>
+    <string name="localizacao_nao_compartilhada">Sua localização nunca é compartilhada</string>
+    <string name="permitir_durante_uso">Permitir durante o uso</string>
+    <string name="agora_nao">Agora não</string>
+
+    <string name="mapa_campus">Mapa do percurso no campus</string>
+    <string name="gps_ativo">GPS ativo · Campus Unifor</string>
+    <string name="tempo_corrida">12:48</string>
+    <string name="tempo">Tempo</string>
+    <string name="distancia">Distância</string>
+    <string name="ritmo_atual">Ritmo atual</string>
+    <string name="calorias">Calorias</string>
+    <string name="finalizar_corrida">Finalizar corrida</string>
+    <string name="pausar_corrida">Pausar corrida</string>
+    <string name="bloquear_tela">Bloquear tela</string>
+    <string name="segure_para_finalizar">Toque e segure o quadrado para finalizar</string>
+
+    <string name="salvar_corrida">Salvar corrida</string>
+    <string name="mais_opcoes">Mais opções</string>
+    <string name="rever_percurso">Rever percurso</string>
+    <string name="data_corrida">22 de setembro de 2026 · Campus Unifor</string>
+    <string name="titulo_corrida">Corrida matinal no campus</string>
+    <string name="ritmo_medio">Ritmo médio</string>
+    <string name="iniciais_aluna">CL</string>
+    <string name="nome_aluna">Carla Luz</string>
+</resources>

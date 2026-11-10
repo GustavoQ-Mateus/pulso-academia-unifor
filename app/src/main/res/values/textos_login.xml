@@ -1,0 +1,14 @@
+<resources>
+    <string name="titulo_login">Bem-vindo de volta</string>
+    <string name="subtitulo_login">Entre para continuar seus treinos no Pulso</string>
+    <string name="esqueceu_senha">Esqueceu a senha?</string>
+    <string name="entrar">Entrar</string>
+    <string name="entrando">Entrando…</string>
+    <string name="nao_tem_conta">Não tem uma conta?</string>
+    <string name="cadastre_se">Cadastre-se</string>
+    <string name="erro_credenciais">E-mail ou senha incorretos</string>
+    <string name="erro_informe_senha">Informe sua senha</string>
+    <string name="rotulo_senha">Senha</string>
+    <string name="placeholder_senha">••••••••</string>
+    <string name="erro_email_invalido">Informe um e-mail válido</string>
+</resources>

@@ -1,0 +1,20 @@
+<resources>
+    <string name="titulo_usuarios">Usuários</string>
+    <string name="buscar_usuario">Buscar usuário</string>
+    <string name="status_aluno">%1$s · %2$s</string>
+    <string name="ativo">Ativo</string>
+    <string name="inativo">Inativo</string>
+    <string name="acoes_do_usuario">Ações do usuário</string>
+    <string name="titulo_acoes">%1$s · %2$s</string>
+    <string name="ver_ficha">Ver ficha do aluno</string>
+    <string name="montar_treino">Montar treino</string>
+    <string name="desativar_usuario">Desativar usuário</string>
+    <string name="ativar_usuario">Ativar usuário</string>
+    <string name="excluir_conta">Excluir conta</string>
+    <string name="excluir_conta_de">Excluir a conta de %1$s?</string>
+    <string name="excluir_conta_texto">Treinos, avaliações e histórico do aluno serão apagados. Essa ação não pode ser desfeita.</string>
+    <string name="digite_para_confirmar">Digite %1$s para confirmar</string>
+    <string name="nenhum_usuario">Nenhum usuário encontrado</string>
+    <string name="nenhum_usuario_texto">Não encontramos resultados para \"%1$s\". Confira a grafia ou busque pela matrícula.</string>
+    <string name="limpar_busca">Limpar busca</string>
+</resources>

@@ -1,0 +1,28 @@
+<resources>
+    <string name="titulo_nova_aula">Nova aula</string>
+    <string name="rotulo_servico">Serviço *</string>
+    <string name="circuito_funcional">Circuito Funcional</string>
+    <string name="lutas">Lutas</string>
+    <string name="pilates">Pilates</string>
+    <string name="rotulo_turma">Nome da turma *</string>
+    <string name="placeholder_turma">Ex.: Circuito Funcional - Turma A</string>
+    <string name="rotulo_instrutor">Instrutor *</string>
+    <string name="selecione_instrutor">Selecione o instrutor</string>
+    <string name="rotulo_dias">Dias da semana *</string>
+    <string name="rotulo_inicio">Início *</string>
+    <string name="rotulo_fim">Fim *</string>
+    <string name="placeholder_hora">00:00</string>
+    <string name="rotulo_local">Local *</string>
+    <string name="selecione_sala">Selecione a sala</string>
+    <string name="rotulo_vagas">Vagas *</string>
+    <string name="ajuda_vagas">Entre 1 e 40 vagas</string>
+    <string name="diminuir_vagas">Diminuir vagas</string>
+    <string name="aumentar_vagas">Aumentar vagas</string>
+    <string name="salvar_aula">Salvar aula</string>
+    <string name="erro_servico">Selecione o serviço</string>
+    <string name="erro_turma">Informe o nome da turma</string>
+    <string name="erro_instrutor">Selecione o instrutor</string>
+    <string name="erro_dias">Selecione ao menos um dia</string>
+    <string name="erro_horario">Informe o horário</string>
+    <string name="erro_sala">Selecione a sala</string>
+</resources>

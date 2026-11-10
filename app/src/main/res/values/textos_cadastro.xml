@@ -1,0 +1,13 @@
+<resources>
+    <string name="titulo_cadastro">Crie sua conta</string>
+    <string name="subtitulo_cadastro">Comece a treinar com o Pulso, o app da academia Unifor</string>
+    <string name="rotulo_nome_completo">Nome completo</string>
+    <string name="placeholder_nome">Carla Luz</string>
+    <string name="ajuda_senha">Mínimo 8 caracteres, com número e letra maiúscula</string>
+    <string name="cadastrar">Cadastrar</string>
+    <string name="ja_tem_conta">Já tem uma conta?</string>
+    <string name="login">Login</string>
+    <string name="erro_nome_completo">Informe seu nome completo</string>
+    <string name="erro_email_cadastrado">O e-mail informado já está cadastrado</string>
+    <string name="erro_senha_fraca">Mín. 8 caracteres, 1 número e 1 letra maiúscula</string>
+</resources>

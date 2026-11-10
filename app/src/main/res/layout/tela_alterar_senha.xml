@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="@dimen/espaco_16">
+
+        <ImageButton
+            android:id="@+id/botaoFechar"
+            android:layout_width="@dimen/toque_minimo"
+            android:layout_height="@dimen/toque_minimo"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/fechar"
+            android:src="@drawable/icone_fechar" />
+
+        <TextView
+            style="@style/Texto.Pulso.Titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaco_8"
+            android:text="@string/titulo_alterar_senha" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espaco_16">
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo.Secundario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/aviso_senhas_anteriores" />
+
+            <TextView
+                style="@style/Texto.Pulso.Rotulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_16"
+                android:text="@string/rotulo_senha_atual" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutSenhaAtual"
+                style="@style/Componente.Pulso.Campo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/campoSenhaAtual"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/placeholder_senha"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                style="@style/Texto.Pulso.Rotulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_16"
+                android:text="@string/rotulo_nova_senha" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutNovaSenha"
+                style="@style/Componente.Pulso.Campo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/campoNovaSenha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/placeholder_senha"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/regraTamanho"
+                style="@style/Texto.Pulso.Corpo.Secundario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_16"
+                android:drawablePadding="@dimen/espaco_8"
+                android:gravity="center_vertical"
+                android:text="@string/regra_tamanho"
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/icone_circulo"
+                app:drawableTint="@color/texto_secundario" />
+
+            <TextView
+                android:id="@+id/regraNumero"
+                style="@style/Texto.Pulso.Corpo.Secundario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_4"
+                android:drawablePadding="@dimen/espaco_8"
+                android:gravity="center_vertical"
+                android:text="@string/regra_numero"
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/icone_circulo"
+                app:drawableTint="@color/texto_secundario" />
+
+            <TextView
+                android:id="@+id/regraMaiuscula"
+                style="@style/Texto.Pulso.Corpo.Secundario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_4"
+                android:drawablePadding="@dimen/espaco_8"
+                android:gravity="center_vertical"
+                android:text="@string/regra_maiuscula"
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/icone_circulo"
+                app:drawableTint="@color/texto_secundario" />
+
+            <TextView
+                style="@style/Texto.Pulso.Rotulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_16"
+                android:text="@string/rotulo_confirmar_senha" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutConfirmar"
+                style="@style/Componente.Pulso.Campo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/campoConfirmar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/placeholder_senha"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/linkEsqueciSenha"
+                style="@style/Texto.Pulso.Link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_8"
+                android:text="@string/esqueci_senha_atual" />
+        </LinearLayout>
+    </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/borda" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botaoAlterar"
+        style="@style/Componente.Pulso.Botao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/espaco_16"
+        android:enabled="false"
+        android:text="@string/titulo_alterar_senha"
+        android:textColor="@color/texto_botao_formulario"
+        app:backgroundTint="@color/fundo_botao_formulario" />
+</LinearLayout>

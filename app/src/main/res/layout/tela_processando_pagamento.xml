@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:id="@+id/processando"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="200dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="28dp">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            app:indicatorColor="@color/anil"
+            app:indicatorSize="72dp"
+            app:trackColor="@color/borda"
+            app:trackThickness="6dp" />
+
+        <TextView
+            style="@style/Texto.Pulso.Titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_24"
+            android:text="@string/processando_pagamento" />
+
+        <TextView
+            style="@style/Texto.Pulso.Corpo.Secundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_8"
+            android:gravity="center"
+            android:text="@string/processando_texto" />
+
+        <TextView
+            style="@style/Texto.Pulso.Corpo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_24"
+            android:background="@drawable/fundo_caixa"
+            android:drawablePadding="@dimen/espaco_16"
+            android:gravity="center_vertical"
+            android:padding="@dimen/espaco_16"
+            android:text="@string/cartao_valor"
+            android:textSize="14sp"
+            app:drawableStartCompat="@drawable/icone_cartao" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/recusado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="88dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/espaco_24"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:background="@drawable/fundo_circulo_erro"
+            android:importantForAccessibility="no"
+            android:padding="28dp"
+            android:src="@drawable/icone_circulo_x"
+            app:tint="@color/erro" />
+
+        <TextView
+            style="@style/Texto.Pulso.Titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_24"
+            android:text="@string/pagamento_recusado" />
+
+        <TextView
+            style="@style/Texto.Pulso.Corpo.Secundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_8"
+            android:gravity="center"
+            android:text="@string/pagamento_recusado_texto" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_16"
+            android:background="@drawable/fundo_caixa"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/linhaMetodo"
+                layout="@layout/item_linha_recibo" />
+
+            <include
+                android:id="@+id/linhaValor"
+                layout="@layout/item_linha_recibo" />
+
+            <include
+                android:id="@+id/linhaMotivo"
+                layout="@layout/item_linha_recibo" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botaoTentarNovamente"
+            style="@style/Componente.Pulso.Botao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_48"
+            android:text="@string/tentar_novamente" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botaoPagarComPix"
+            style="@style/Componente.Pulso.Botao.Contorno"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_16"
+            android:minHeight="@dimen/altura_botao"
+            android:text="@string/pagar_com_pix"
+            android:textColor="@color/texto_primario"
+            android:textSize="15sp"
+            app:cornerRadius="@dimen/raio_16" />
+    </LinearLayout>
+</FrameLayout>

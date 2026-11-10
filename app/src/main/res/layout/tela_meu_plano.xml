@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="@dimen/espaco_16">
+
+        <ImageButton
+            android:id="@+id/botaoVoltar"
+            android:layout_width="@dimen/toque_minimo"
+            android:layout_height="@dimen/toque_minimo"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/voltar"
+            android:src="@drawable/icone_seta_esquerda" />
+
+        <TextView
+            style="@style/Texto.Pulso.Titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaco_8"
+            android:text="@string/titulo_meu_plano" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espaco_24">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/fundo_cartao_anil"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/Texto.Pulso.Legenda"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.08"
+                android:text="@string/plano_mensal"
+                android:textColor="@color/azul_claro" />
+
+            <TextView
+                style="@style/Texto.Pulso.Destaque"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_8"
+                android:text="@string/valor_por_mes"
+                android:textColor="@color/branco"
+                android:textSize="32sp" />
+
+            <TextView
+                android:id="@+id/textoStatus"
+                style="@style/Texto.Pulso.Corpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_8"
+                android:drawablePadding="@dimen/espaco_8"
+                android:fontFamily="@font/jakarta_semibold"
+                android:gravity="center_vertical"
+                android:textColor="@color/branco"
+                android:textSize="13sp"
+                app:drawableStartCompat="@drawable/ponto_azul" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Texto.Pulso.Secao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_24"
+            android:text="@string/o_que_esta_incluso" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_8"
+            android:background="@drawable/fundo_caixa"
+            android:orientation="vertical"
+            android:padding="@dimen/espaco_16">
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/espaco_16"
+                android:gravity="center_vertical"
+                android:text="@string/incluso_acesso"
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/icone_visto"
+                app:drawableTint="@color/anil" />
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_8"
+                android:drawablePadding="@dimen/espaco_16"
+                android:gravity="center_vertical"
+                android:text="@string/incluso_musculacao"
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/icone_visto"
+                app:drawableTint="@color/anil" />
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_8"
+                android:drawablePadding="@dimen/espaco_16"
+                android:gravity="center_vertical"
+                android:text="@string/incluso_avaliacao"
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/icone_visto"
+                app:drawableTint="@color/anil" />
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_8"
+                android:drawablePadding="@dimen/espaco_16"
+                android:gravity="center_vertical"
+                android:text="@string/incluso_aulas"
+                android:textSize="14sp"
+                app:drawableStartCompat="@drawable/icone_visto"
+                app:drawableTint="@color/anil" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botaoRenovar"
+            style="@style/Componente.Pulso.Botao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_24"
+            android:text="@string/renovar_plano" />
+    </LinearLayout>
+</LinearLayout>

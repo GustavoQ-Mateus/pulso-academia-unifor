@@ -1,0 +1,7 @@
+<resources>
+    <string name="gym_bot_nome">Gym Bot</string>
+    <string name="sempre_disponivel">Sempre disponível</string>
+    <string name="digitando">digitando…</string>
+    <string name="digite_mensagem">Digite sua mensagem</string>
+    <string name="enviar">Enviar</string>
+</resources>

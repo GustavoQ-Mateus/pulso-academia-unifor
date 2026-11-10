@@ -1,0 +1,18 @@
+<resources>
+    <string name="titulo_novo_aparelho">Novo aparelho</string>
+    <string name="rotulo_nome_aparelho">Nome do aparelho *</string>
+    <string name="placeholder_nome_aparelho">Ex.: Esteira</string>
+    <string name="rotulo_tipo_aparelho">Tipo *</string>
+    <string name="rotulo_patrimonio">Nº de patrimônio *</string>
+    <string name="placeholder_patrimonio">UNF-0000</string>
+    <string name="ajuda_patrimonio">Código da etiqueta colada no aparelho</string>
+    <string name="rotulo_setor">Setor *</string>
+    <string name="selecione_setor">Selecione o setor</string>
+    <string name="rotulo_status_inicial">Status inicial</string>
+    <string name="placeholder_observacao">Ex.: aguardando peça de reposição</string>
+    <string name="adicionar_aparelho">Adicionar aparelho</string>
+    <string name="erro_nome_aparelho">Informe o nome do aparelho</string>
+    <string name="erro_patrimonio">Informe o nº de patrimônio</string>
+    <string name="erro_patrimonio_repetido">Este patrimônio já está cadastrado</string>
+    <string name="erro_setor">Selecione o setor</string>
+</resources>

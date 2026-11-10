@@ -1,0 +1,7 @@
+<resources>
+    <string name="iniciais_professor">RN</string>
+    <string name="professor_nome">Prof. Ronnison</string>
+    <string name="professor_cargo">Professor de Musculação</string>
+    <string name="sem_conexao_chat">Suas mensagens serão enviadas quando a conexão voltar.</string>
+    <string name="nao_enviada">Não enviada · Toque para reenviar</string>
+</resources>

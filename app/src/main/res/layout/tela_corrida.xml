@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/mapa"
+        android:layout_width="match_parent"
+        android:layout_height="440dp"
+        android:contentDescription="@string/mapa_campus"
+        android:scaleType="centerCrop"
+        android:src="@drawable/mapa_campus_ativo" />
+
+    <FrameLayout
+        android:id="@+id/emAndamento"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            style="@style/Texto.Pulso.Corpo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaco_16"
+            android:layout_marginTop="56dp"
+            android:background="@drawable/fundo_selo_branco"
+            android:drawablePadding="@dimen/espaco_8"
+            android:fontFamily="@font/jakarta_semibold"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/espaco_16"
+            android:paddingVertical="@dimen/espaco_8"
+            android:text="@string/gps_ativo"
+            android:textSize="14sp"
+            app:drawableStartCompat="@drawable/ponto_anil" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="400dp"
+            android:background="@drawable/fundo_painel"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/espaco_24"
+            android:paddingTop="@dimen/espaco_32">
+
+            <TextView
+                style="@style/Texto.Pulso.Destaque"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tempo_corrida"
+                android:textSize="56sp" />
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo.Secundario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tempo" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_24"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/estatisticaDistancia"
+                    layout="@layout/item_estatistica_corrida"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/estatisticaRitmo"
+                    layout="@layout/item_estatistica_corrida"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/estatisticaCalorias"
+                    layout="@layout/item_estatistica_corrida"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_24"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/botaoFinalizar"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/fundo_circulo_erro"
+                    android:contentDescription="@string/finalizar_corrida"
+                    android:src="@drawable/icone_parar"
+                    app:tint="@color/erro" />
+
+                <ImageButton
+                    android:id="@+id/botaoPausar"
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:layout_marginHorizontal="28dp"
+                    android:background="@drawable/fundo_circulo_anil"
+                    android:contentDescription="@string/pausar_corrida"
+                    android:padding="24dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/icone_pausar"
+                    app:tint="@color/branco" />
+
+                <ImageButton
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/fundo_circulo_contorno"
+                    android:contentDescription="@string/bloquear_tela"
+                    android:src="@drawable/icone_cadeado_fechado" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Texto.Pulso.Legenda"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_16"
+                android:fontFamily="@font/jakarta_regular"
+                android:text="@string/segure_para_finalizar"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/resumo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <ImageButton
+            android:id="@+id/botaoVoltar"
+            android:layout_width="@dimen/toque_minimo"
+            android:layout_height="@dimen/toque_minimo"
+            android:layout_marginStart="@dimen/espaco_16"
+            android:layout_marginTop="48dp"
+            android:background="@drawable/fundo_circulo_contorno"
+            android:contentDescription="@string/voltar"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icone_seta_esquerda" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="48dp"
+            android:layout_marginEnd="@dimen/espaco_16"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:layout_width="@dimen/toque_minimo"
+                android:layout_height="@dimen/toque_minimo"
+                android:background="@drawable/fundo_circulo_contorno"
+                android:contentDescription="@string/salvar_corrida"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/icone_salvar" />
+
+            <ImageButton
+                android:layout_width="@dimen/toque_minimo"
+                android:layout_height="@dimen/toque_minimo"
+                android:layout_marginStart="@dimen/espaco_8"
+                android:background="@drawable/fundo_circulo_contorno"
+                android:contentDescription="@string/mais_opcoes"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/icone_mais_opcoes" />
+        </LinearLayout>
+
+        <ImageButton
+            android:layout_width="@dimen/toque_minimo"
+            android:layout_height="@dimen/toque_minimo"
+            android:layout_gravity="end"
+            android:layout_marginTop="270dp"
+            android:layout_marginEnd="@dimen/espaco_16"
+            android:background="@drawable/fundo_circulo_contorno"
+            android:contentDescription="@string/rever_percurso"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icone_reproduzir"
+            app:tint="@color/anil" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="340dp"
+            android:background="@drawable/fundo_painel"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/espaco_24">
+
+            <View
+                android:layout_width="32dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/fundo_selo"
+                android:backgroundTint="@color/borda" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_24"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Texto.Pulso.Secao"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/fundo_circulo_azul"
+                    android:gravity="center"
+                    android:text="@string/iniciais_aluna"
+                    android:textColor="@color/anil"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Texto.Pulso.Corpo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:text="@string/nome_aluna" />
+
+                    <TextView
+                        style="@style/Texto.Pulso.Legenda"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/jakarta_regular"
+                        android:text="@string/data_corrida" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/Texto.Pulso.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_16"
+                android:text="@string/titulo_corrida" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_16"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/resumoDistancia"
+                    layout="@layout/item_estatistica_resumo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/resumoRitmo"
+                    layout="@layout/item_estatistica_resumo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_16"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/resumoTempo"
+                    layout="@layout/item_estatistica_resumo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/resumoCalorias"
+                    layout="@layout/item_estatistica_resumo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

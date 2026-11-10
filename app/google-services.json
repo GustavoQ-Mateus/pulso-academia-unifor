@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "322591404798",
+    "project_id": "br-unifor-pulso",
+    "storage_bucket": "br-unifor-pulso.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:322591404798:android:751c3185617ff3133a6baf",
+        "android_client_info": {
+          "package_name": "br.unifor.pulso"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBtCf9jXaxcL8ZmsMf-JnVnRYg1TEyE0Qk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
