@@ -1,0 +1,18 @@
+<resources>
+    <string name="titulo_treinos">Treinos</string>
+    <string name="exercicio_carga_repeticoes">%1$s - %2$skg × %3$dx</string>
+
+    <string name="editar_carga">Editar carga</string>
+    <string name="detalhe_exercicio_carga">%1$s · %2$s · %3$d séries × %4$d</string>
+    <string name="diminuir_carga">Diminuir carga</string>
+    <string name="aumentar_carga">Aumentar carga</string>
+    <string name="kg">kg</string>
+    <string name="zero">0</string>
+    <string name="menos_2_5_kg">−2,5 kg</string>
+    <string name="mais_2_5_kg">+2,5 kg</string>
+    <string name="mais_5_kg">+5 kg</string>
+    <string name="erro_carga_invalida">Informe uma carga entre 0 e 500 kg</string>
+    <string name="ultima_carga">Última carga: %1$s kg · %2$s</string>
+    <string name="salvar_carga">Salvar carga</string>
+    <string name="carga_atualizada">Carga atualizada: %1$s %2$s kg</string>
+</resources>

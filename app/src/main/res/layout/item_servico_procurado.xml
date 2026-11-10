@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/espaco_16"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/textoServico"
+        style="@style/Texto.Pulso.Corpo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14sp" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/barra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_8"
+        app:indicatorColor="@color/anil"
+        app:trackColor="@color/branco"
+        app:trackCornerRadius="5dp"
+        app:trackThickness="10dp" />
+</LinearLayout>

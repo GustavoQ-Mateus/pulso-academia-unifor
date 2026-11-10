@@ -1,0 +1,44 @@
+<resources>
+    <string name="titulo_metodo_pagamento">Método de Pagamento</string>
+    <string name="plano_mensal_resumo">Plano Mensal</string>
+    <string name="valor_plano">R$ 120,00</string>
+    <string name="escolha_forma_pagamento">Escolha a forma de pagamento</string>
+    <string name="pix">Pix</string>
+    <string name="pix_descricao">Aprovação imediata</string>
+    <string name="boleto">Boleto</string>
+    <string name="boleto_descricao">Compensação em até 2 dias úteis</string>
+    <string name="cartao_credito">Cartão de crédito</string>
+    <string name="cartao_descricao">Em até 3x sem juros</string>
+    <string name="continuar">Continuar</string>
+
+    <string name="titulo_pagamento_pix">Pagamento via Pix</string>
+    <string name="plano_academia">Plano Mensal · Academia Unifor</string>
+    <string name="qr_code_pix">QR Code do Pix</string>
+    <string name="codigo_expira">O código expira em 14:59</string>
+    <string name="pix_copia_cola">Pix copia e cola</string>
+    <string name="codigo_pix">00020126580014br.gov.bcb.pix0136a1f4…5204000053039865406120.00</string>
+    <string name="copiar_codigo">Copiar código</string>
+    <string name="aguardando_pagamento">Aguardando confirmação do pagamento…</string>
+
+    <string name="processando_pagamento">Processando pagamento</string>
+    <string name="processando_texto">Aguarde enquanto confirmamos a transação com o seu banco. Não feche o aplicativo.</string>
+    <string name="cartao_valor">Cartão •••• 4821 · R$ 120,00</string>
+    <string name="pagamento_recusado">Pagamento recusado</string>
+    <string name="pagamento_recusado_texto">O banco emissor recusou a transação. Confira os dados do cartão ou escolha outra forma de pagamento.</string>
+    <string name="metodo">Método</string>
+    <string name="cartao_final">Cartão •••• 4821</string>
+    <string name="valor">Valor</string>
+    <string name="motivo">Motivo</string>
+    <string name="saldo_insuficiente">Saldo ou limite insuficiente</string>
+    <string name="tentar_novamente">Tentar novamente</string>
+    <string name="pagar_com_pix">Pagar com Pix</string>
+
+    <string name="pagamento_confirmado">Pagamento confirmado!</string>
+    <string name="plano_renovado">Seu plano foi renovado com sucesso via Pix</string>
+    <string name="plano">Plano</string>
+    <string name="mensal">Mensal</string>
+    <string name="data">Data</string>
+    <string name="data_pagamento">22/09/2026 · 09:15</string>
+    <string name="id_transacao">ID da transação</string>
+    <string name="numero_transacao">#PX9284710</string>
+</resources>

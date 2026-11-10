@@ -1,0 +1,24 @@
+<resources>
+    <string name="bom_dia">Bom dia,</string>
+    <string name="notificacoes">Notificações</string>
+    <string name="treino_do_dia">TREINO DO DIA</string>
+    <string name="exercicio_carga_series">%1$s - %2$skg × %3$dx</string>
+    <string name="iniciar_treino">Iniciar treino</string>
+    <string name="retomar_treino">Retomar treino</string>
+    <string name="proximos_treinos">Próximos treinos</string>
+    <string name="ver_treino">Ver treino →</string>
+    <string name="corrida_no_campus">Corrida no campus</string>
+    <string name="registre_percurso">Registre seu percurso com GPS</string>
+    <string name="abrir_conversa">Abrir conversa</string>
+    <string name="treino_salvo_incompleto">Treino salvo como incompleto (%1$d de %2$d)</string>
+
+    <string name="sem_treino_titulo">Você ainda não tem um treino</string>
+    <string name="sem_treino_texto">Peça a um professor da academia para montar seu primeiro treino. Enquanto isso, confira as aulas disponíveis.</string>
+    <string name="falar_com_professor">Falar com um professor</string>
+
+    <string name="conversar_com">Conversar com</string>
+    <string name="gym_bot">Gym Bot (IA)</string>
+    <string name="gym_bot_descricao">Respostas na hora sobre treinos, aulas e o app</string>
+    <string name="prof_ronnison">Prof. Ronnison</string>
+    <string name="prof_ronnison_descricao">Seu professor de musculação · responde em até 24h</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources>
+    <string name="iniciais">CL</string>
+    <string name="curso">Engenharia · Unifor</string>
+    <string name="configuracoes">Configurações</string>
+    <string name="medidas">Medidas</string>
+    <string name="objetivos">Objetivos</string>
+    <string name="novo_objetivo">Novo objetivo</string>
+    <string name="novo_objetivo_subtitulo">Acompanhe sua evolução até a meta</string>
+    <string name="rotulo_nome_objetivo">Nome do objetivo *</string>
+    <string name="placeholder_nome_objetivo">Ex.: Supino reto, Peso corporal</string>
+    <string name="rotulo_unidade">Unidade *</string>
+    <string name="rotulo_valor_atual">Valor atual *</string>
+    <string name="placeholder_valor_atual">Ex.: 20</string>
+    <string name="rotulo_meta">Meta *</string>
+    <string name="placeholder_meta">Ex.: 30</string>
+    <string name="rotulo_prazo">Prazo (opcional)</string>
+    <string name="placeholder_prazo">dd/mm/aaaa</string>
+    <string name="adicionar_objetivo">Adicionar objetivo</string>
+    <string name="erro_nome_objetivo">Dê um nome ao objetivo</string>
+    <string name="erro_valor_atual">Informe o valor atual</string>
+    <string name="erro_meta">Informe a meta</string>
+    <string name="faixa_objetivo">%1$s %3$s → %2$s %3$s</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="titulo_meu_plano">Meu Plano</string>
+    <string name="plano_mensal">PLANO MENSAL</string>
+    <string name="valor_por_mes">R$ 120,00 /mês</string>
+    <string name="status_plano">Ativo · Renova em %1$s</string>
+    <string name="o_que_esta_incluso">O que está incluso</string>
+    <string name="incluso_acesso">Acesso completo à academia</string>
+    <string name="incluso_musculacao">Musculação orientada por professor</string>
+    <string name="incluso_avaliacao">Avaliação física</string>
+    <string name="incluso_aulas">Circuito Funcional, Lutas e Pilates</string>
+    <string name="renovar_plano">Renovar plano</string>
+</resources>

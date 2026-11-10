@@ -1,0 +1,22 @@
+<resources>
+    <string name="titulo_configuracoes">Configurações</string>
+    <string name="meu_contrato">Meu contrato</string>
+    <string name="alterar_senha_item">Alterar Senha</string>
+    <string name="sair">Sair</string>
+    <string name="sair_da_conta">Sair da conta?</string>
+    <string name="sair_da_conta_texto">Você precisará entrar de novo com seu e-mail e senha. Os treinos baixados continuam salvos no aparelho.</string>
+    <string name="cancelar">Cancelar</string>
+
+    <string name="titulo_alterar_senha">Alterar senha</string>
+    <string name="aviso_senhas_anteriores">A nova senha deve ser diferente das últimas 3 senhas usadas.</string>
+    <string name="rotulo_senha_atual">Senha atual *</string>
+    <string name="rotulo_nova_senha">Nova senha *</string>
+    <string name="rotulo_confirmar_senha">Confirmar nova senha *</string>
+    <string name="regra_tamanho">Mínimo de 8 caracteres</string>
+    <string name="regra_numero">Pelo menos 1 número</string>
+    <string name="regra_maiuscula">Pelo menos 1 letra maiúscula</string>
+    <string name="esqueci_senha_atual">Esqueci minha senha atual</string>
+    <string name="erro_senhas_diferentes">As senhas não coincidem</string>
+    <string name="erro_senha_atual">Senha atual incorreta</string>
+    <string name="erro_senha_repetida">Use uma senha diferente das últimas 3</string>
+</resources>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="@dimen/espaco_16">
+
+        <ImageButton
+            android:id="@+id/botaoVoltar"
+            android:layout_width="@dimen/toque_minimo"
+            android:layout_height="@dimen/toque_minimo"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/voltar"
+            android:src="@drawable/icone_seta_esquerda" />
+
+        <TextView
+            style="@style/Texto.Pulso.Titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaco_8"
+            android:text="@string/titulo_metodo_pagamento" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espaco_24">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/espaco_16">
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo.Secundario"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/plano_mensal_resumo" />
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/jakarta_bold"
+                android:text="@string/valor_plano" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Texto.Pulso.Secao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_32"
+            android:text="@string/escolha_forma_pagamento"
+            android:textSize="16sp" />
+
+        <include
+            android:id="@+id/opcaoPix"
+            layout="@layout/item_forma_pagamento" />
+
+        <include
+            android:id="@+id/opcaoBoleto"
+            layout="@layout/item_forma_pagamento" />
+
+        <include
+            android:id="@+id/opcaoCartao"
+            layout="@layout/item_forma_pagamento" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botaoContinuar"
+            style="@style/Componente.Pulso.Botao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_16"
+            android:text="@string/continuar" />
+    </LinearLayout>
+</LinearLayout>

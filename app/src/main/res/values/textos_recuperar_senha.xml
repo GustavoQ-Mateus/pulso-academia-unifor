@@ -1,0 +1,10 @@
+<resources>
+    <string name="titulo_recuperar_senha">Esqueceu sua senha?</string>
+    <string name="texto_recuperar_senha">Digite seu e-mail cadastrado e enviaremos um link para redefinir sua senha.</string>
+    <string name="botao_enviar_link">Enviar link</string>
+    <string name="voltar_para_login">Voltar para o Login</string>
+    <string name="erro_email_nao_encontrado">E-mail não encontrado. Confira ou crie uma conta.</string>
+    <string name="titulo_verifique_email">Verifique seu e-mail</string>
+    <string name="texto_link_enviado">Enviamos um link de redefinição para %1$s. Ele expira em 30 minutos.</string>
+    <string name="reenviar_em">Não recebeu? Reenviar em 00:45</string>
+</resources>

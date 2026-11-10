@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_marginStart="-40dp"
+        android:layout_marginTop="-40dp"
+        android:background="@drawable/forma_circulo" />
+
+    <ImageView
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_gravity="end"
+        android:importantForAccessibility="no"
+        android:rotation="200"
+        android:src="@drawable/forma_triangulo" />
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="40dp"
+        android:importantForAccessibility="no"
+        android:rotation="20"
+        android:src="@drawable/forma_triangulo" />
+
+    <View
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="-36dp"
+        android:layout_marginBottom="64dp"
+        android:background="@drawable/forma_circulo" />
+
+    <View
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="-12dp"
+        android:layout_marginBottom="-24dp"
+        android:background="@drawable/forma_circulo" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="128dp"
+            android:layout_height="128dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/simbolo_pulso" />
+
+        <TextView
+            style="@style/Texto.Pulso.Destaque"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_32"
+            android:text="@string/marca_pulso"
+            android:textColor="@color/branco"
+            android:textSize="34sp" />
+
+        <TextView
+            style="@style/Texto.Pulso.Legenda"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_8"
+            android:letterSpacing="0.15"
+            android:text="@string/academia_unifor"
+            android:textColor="@color/azul_claro" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="80dp"
+        android:contentDescription="@string/carregando"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:alpha="0.7"
+            android:background="@drawable/fundo_circulo_branco" />
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="@dimen/espaco_8"
+            android:alpha="0.7"
+            android:background="@drawable/fundo_circulo_branco" />
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:alpha="0.7"
+            android:background="@drawable/fundo_circulo_branco" />
+    </LinearLayout>
+</FrameLayout>

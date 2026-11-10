@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/espaco_24"
+    android:paddingBottom="@dimen/espaco_24">
+
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        style="@style/Texto.Pulso.Titulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/editar_carga" />
+
+    <TextView
+        android:id="@+id/textoDetalhe"
+        style="@style/Texto.Pulso.Corpo.Secundario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_24"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/botaoMenos"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/fundo_circulo_contorno"
+            android:contentDescription="@string/diminuir_carga"
+            android:src="@drawable/icone_menos" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/campoCarga"
+                style="@style/Texto.Pulso.Destaque"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:digits="0123456789,"
+                android:gravity="center"
+                android:hint="@string/zero"
+                android:importantForAutofill="no"
+                android:inputType="numberDecimal"
+                android:maxLength="6"
+                android:minWidth="120dp"
+                android:textSize="44sp" />
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo.Secundario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/kg" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/botaoMais"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/fundo_circulo_anil"
+            android:contentDescription="@string/aumentar_carga"
+            android:src="@drawable/icone_mais"
+            app:tint="@color/branco" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/espaco_24"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/atalhoMenos2"
+            style="@style/Componente.Pulso.Botao.Contorno"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/menos_2_5_kg"
+            android:textColor="@color/texto_primario"
+            app:cornerRadius="24dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/atalhoMais2"
+            style="@style/Componente.Pulso.Botao.Contorno"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/espaco_8"
+            android:text="@string/mais_2_5_kg"
+            android:textColor="@color/texto_primario"
+            app:cornerRadius="24dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/atalhoMais5"
+            style="@style/Componente.Pulso.Botao.Contorno"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mais_5_kg"
+            android:textColor="@color/texto_primario"
+            app:cornerRadius="24dp" />
+    </LinearLayout>
+
+
+    <TextView
+        android:id="@+id/textoErro"
+        style="@style/Texto.Pulso.Legenda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_16"
+        android:gravity="center"
+        android:text="@string/erro_carga_invalida"
+        android:textColor="@color/erro"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/textoUltimaCarga"
+        style="@style/Texto.Pulso.Legenda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_16"
+        android:fontFamily="@font/jakarta_regular"
+        android:gravity="center" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botaoSalvar"
+        style="@style/Componente.Pulso.Botao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_16"
+        android:text="@string/salvar_carga" />
+</LinearLayout>

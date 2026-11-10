@@ -1,0 +1,14 @@
+<resources>
+    <string name="titulo_editar_perfil">Editar perfil</string>
+    <string name="alterar_foto">Alterar foto</string>
+    <string name="rotulo_nome_obrigatorio">Nome completo *</string>
+    <string name="rotulo_email_institucional">E-mail institucional</string>
+    <string name="email_institucional">carla.luz@edu.unifor.br</string>
+    <string name="ajuda_email_institucional">O e-mail institucional não pode ser alterado.</string>
+    <string name="rotulo_peso">Peso (kg) *</string>
+    <string name="rotulo_altura">Altura (m) *</string>
+    <string name="rotulo_nascimento">Data de nascimento</string>
+    <string name="salvar_alteracoes">Salvar alterações</string>
+    <string name="erro_nome_sobrenome">Informe nome e sobrenome</string>
+    <string name="erro_peso">Entre 30 e 300 kg</string>
+</resources>

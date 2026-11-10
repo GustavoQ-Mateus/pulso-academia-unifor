@@ -1,0 +1,25 @@
+<resources>
+    <string name="adicionar">Adicionar</string>
+    <string name="mais_acoes">Mais ações</string>
+    <string name="excluir">Excluir</string>
+
+    <string name="buscar_aula">Buscar aula</string>
+    <string name="alunos_matriculados">%1$d/%2$d alunos matriculados</string>
+    <string name="excluir_aula_de">Excluir a aula de %1$s?</string>
+    <string name="excluir_aula_texto">Os %1$d alunos matriculados perdem a vaga e serão notificados. Essa ação não pode ser desfeita.</string>
+    <string name="excluir_aula">Excluir aula</string>
+
+    <string name="titulo_exercicios">Exercícios</string>
+    <string name="buscar_exercicio">Buscar exercício</string>
+
+    <string name="titulo_aparelhos">Aparelhos</string>
+    <string name="buscar_aparelho">Buscar aparelho</string>
+    <string name="operacional">Operacional</string>
+    <string name="manutencao">Manutenção</string>
+    <string name="status_do_aparelho">Status do aparelho</string>
+    <string name="detalhe_aparelho">%1$s · %2$s · %3$s</string>
+    <string name="operacional_descricao">Disponível para os alunos</string>
+    <string name="manutencao_descricao">Exercícios com este aparelho ficam sinalizados</string>
+    <string name="rotulo_observacao">Observação (opcional)</string>
+    <string name="salvar_status">Salvar status</string>
+</resources>

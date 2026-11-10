@@ -1,0 +1,7 @@
+<resources>
+    <string name="titulo_notificacoes">Notificações</string>
+    <string name="todas">Todas</string>
+    <string name="nao_lidas">Não lidas</string>
+    <string name="tudo_em_dia">Tudo em dia!</string>
+    <string name="tudo_em_dia_texto">Você não tem notificações não lidas. Avisaremos quando houver treino novo ou recado do professor.</string>
+</resources>

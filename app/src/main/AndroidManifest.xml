@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/regras_extracao_dados"
+        android:fullBackupContent="@xml/regras_backup"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Tema.Pulso">
+
+        <activity
+            android:name=".abertura.TelaAbertura"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Tema.Pulso.Abertura">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".login.TelaLogin"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".cadastro.TelaCadastro"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".recuperarsenha.TelaRecuperarSenha"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".inicio.TelaInicio"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".treinos.TelaTreinos"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".detalhetreino.TelaDetalheTreino"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".execucao.TelaExecucaoTreino"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".historico.TelaHistorico"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".avaliacao.TelaAvaliacaoFisica"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".aulas.TelaAulas"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".agenda.TelaAgenda"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".perfil.TelaPerfil"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".editarperfil.TelaEditarPerfil"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".configuracoes.TelaConfiguracoes"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".configuracoes.TelaAlterarSenha"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".notificacoes.TelaNotificacoes"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".plano.TelaMeuPlano"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".pagamento.TelaMetodoPagamento"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".pagamento.TelaPagamentoPix"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".pagamento.TelaProcessandoPagamento"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".pagamento.TelaPagamentoConfirmado"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".gymbot.TelaGymBot"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".chatprofessor.TelaChatProfessor"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".corrida.TelaPermissaoLocalizacao"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".corrida.TelaCorrida"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".admin.TelaDashboard"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".usuarios.TelaUsuarios"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".fichaaluno.TelaFichaAluno"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".montartreino.TelaMontarTreino"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".aulasadmin.TelaGestaoAulas"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".exercicios.TelaExercicios"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".aparelhos.TelaAparelhos"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".relatorio.TelaRelatorio"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".novaaula.TelaNovaAula"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".novoexercicio.TelaNovoExercicio"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".novoaparelho.TelaNovoAparelho"
+            android:screenOrientation="portrait" />
+    </application>
+
+</manifest>

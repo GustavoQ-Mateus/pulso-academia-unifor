@@ -1,0 +1,21 @@
+<resources>
+    <string name="titulo_novo_exercicio">Novo exercício</string>
+    <string name="rotulo_nome_exercicio">Nome do exercício *</string>
+    <string name="placeholder_nome_exercicio">Ex.: Supino Inclinado</string>
+    <string name="rotulo_grupos">Grupos musculares *</string>
+    <string name="ajuda_grupos">Selecione um ou mais grupos</string>
+    <string name="rotulo_aparelho">Aparelho</string>
+    <string name="selecione_aparelho">Selecione o aparelho</string>
+    <string name="rotulo_dificuldade">Dificuldade *</string>
+    <string name="iniciante">Iniciante</string>
+    <string name="intermediario">Intermediário</string>
+    <string name="avancado">Avançado</string>
+    <string name="rotulo_instrucoes">Instruções</string>
+    <string name="placeholder_instrucoes">Descreva a execução do exercício</string>
+    <string name="rotulo_video">Link do vídeo (opcional)</string>
+    <string name="placeholder_video">https://</string>
+    <string name="salvar_exercicio">Salvar exercício</string>
+    <string name="erro_nome_exercicio">Informe o nome do exercício</string>
+    <string name="erro_grupos">Selecione ao menos um grupo muscular</string>
+    <string name="erro_dificuldade">Selecione a dificuldade</string>
+</resources>

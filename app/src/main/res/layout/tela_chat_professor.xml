@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/espaco_4"
+        android:paddingVertical="@dimen/espaco_8">
+
+        <ImageButton
+            android:id="@+id/botaoVoltar"
+            android:layout_width="@dimen/toque_minimo"
+            android:layout_height="@dimen/toque_minimo"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/voltar"
+            android:src="@drawable/icone_seta_esquerda" />
+
+        <TextView
+            style="@style/Texto.Pulso.Corpo"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/fundo_circulo_azul"
+            android:fontFamily="@font/jakarta_bold"
+            android:gravity="center"
+            android:text="@string/iniciais_professor"
+            android:textColor="@color/anil"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Texto.Pulso.Corpo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/jakarta_bold"
+                android:text="@string/professor_nome" />
+
+            <TextView
+                style="@style/Texto.Pulso.Legenda"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/jakarta_regular"
+                android:text="@string/professor_cargo" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/borda" />
+
+    <ScrollView
+        android:id="@+id/rolagem"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/espaco_16"
+            android:paddingBottom="@dimen/espaco_16">
+
+            <LinearLayout
+                android:id="@+id/bannerSemConexao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_16"
+                android:background="@drawable/fundo_banner_erro"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="@dimen/espaco_8"
+                android:paddingStart="@dimen/espaco_16"
+                android:paddingEnd="@dimen/espaco_8"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/icone_pequeno"
+                    android:layout_height="@dimen/icone_pequeno"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/icone_sem_wifi"
+                    app:tint="@color/erro" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espaco_16"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Texto.Pulso.Corpo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/jakarta_semibold"
+                        android:text="@string/sem_conexao"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        style="@style/Texto.Pulso.Legenda"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/jakarta_regular"
+                        android:text="@string/sem_conexao_chat" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/botaoTentar"
+                    style="@style/Texto.Pulso.Link"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/espaco_8"
+                    android:text="@string/tentar" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/listaMensagens"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/borda" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/espaco_16"
+        android:paddingVertical="@dimen/espaco_8">
+
+        <EditText
+            android:id="@+id/campoMensagem"
+            style="@style/Texto.Pulso.Corpo"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/toque_minimo"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/digite_mensagem"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
+            android:textColorHint="@color/texto_secundario" />
+
+        <ImageButton
+            android:id="@+id/botaoEnviar"
+            android:layout_width="@dimen/toque_minimo"
+            android:layout_height="@dimen/toque_minimo"
+            android:background="@drawable/fundo_circulo_anil"
+            android:contentDescription="@string/enviar"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icone_enviar"
+            app:tint="@color/branco" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/espaco_24"
+    android:paddingBottom="@dimen/espaco_24">
+
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        style="@style/Texto.Pulso.Secao"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/conversar_com" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/opcaoGymBot"
+        style="@style/Componente.Pulso.Cartao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_16">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/espaco_16">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/fundo_circulo_anil"
+                android:importantForAccessibility="no"
+                android:padding="11dp"
+                android:src="@drawable/icone_robo"
+                app:tint="@color/branco" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/espaco_16"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Texto.Pulso.Corpo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/jakarta_semibold"
+                    android:text="@string/gym_bot" />
+
+                <TextView
+                    style="@style/Texto.Pulso.Legenda"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/jakarta_regular"
+                    android:text="@string/gym_bot_descricao"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="@dimen/icone_pequeno"
+                android:layout_height="@dimen/icone_pequeno"
+                android:importantForAccessibility="no"
+                android:src="@drawable/icone_chevron_direita"
+                app:tint="@color/texto_secundario" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/opcaoProfessor"
+        style="@style/Componente.Pulso.Cartao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_8">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/espaco_16">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/fundo_circulo_azul"
+                android:importantForAccessibility="no"
+                android:padding="11dp"
+                android:src="@drawable/icone_pessoa"
+                app:tint="@color/anil" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/espaco_16"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Texto.Pulso.Corpo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/jakarta_semibold"
+                    android:text="@string/prof_ronnison" />
+
+                <TextView
+                    style="@style/Texto.Pulso.Legenda"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/jakarta_regular"
+                    android:text="@string/prof_ronnison_descricao"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="@dimen/icone_pequeno"
+                android:layout_height="@dimen/icone_pequeno"
+                android:importantForAccessibility="no"
+                android:src="@drawable/icone_chevron_direita"
+                app:tint="@color/texto_secundario" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

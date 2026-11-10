@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="@dimen/espaco_16">
+
+        <ImageButton
+            android:id="@+id/botaoVoltar"
+            android:layout_width="@dimen/toque_minimo"
+            android:layout_height="@dimen/toque_minimo"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/voltar"
+            android:src="@drawable/icone_seta_esquerda" />
+
+        <TextView
+            style="@style/Texto.Pulso.Titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaco_8"
+            android:text="@string/titulo_configuracoes" />
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Componente.Pulso.Cartao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/espaco_16">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/itemContrato"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/espaco_16">
+
+                <ImageView
+                    android:layout_width="@dimen/icone_pequeno"
+                    android:layout_height="@dimen/icone_pequeno"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/icone_contrato" />
+
+                <TextView
+                    style="@style/Texto.Pulso.Corpo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espaco_16"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/jakarta_medium"
+                    android:text="@string/meu_contrato" />
+
+                <ImageView
+                    android:layout_width="@dimen/icone_pequeno"
+                    android:layout_height="@dimen/icone_pequeno"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/icone_chevron_direita"
+                    app:tint="@color/texto_secundario" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/borda" />
+
+            <LinearLayout
+                android:id="@+id/itemAlterarSenha"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/espaco_16">
+
+                <ImageView
+                    android:layout_width="@dimen/icone_pequeno"
+                    android:layout_height="@dimen/icone_pequeno"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/icone_cadeado_fechado" />
+
+                <TextView
+                    style="@style/Texto.Pulso.Corpo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espaco_16"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/jakarta_medium"
+                    android:text="@string/alterar_senha_item" />
+
+                <ImageView
+                    android:layout_width="@dimen/icone_pequeno"
+                    android:layout_height="@dimen/icone_pequeno"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/icone_chevron_direita"
+                    app:tint="@color/texto_secundario" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/borda" />
+
+            <LinearLayout
+                android:id="@+id/itemSair"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/espaco_16">
+
+                <ImageView
+                    android:layout_width="@dimen/icone_pequeno"
+                    android:layout_height="@dimen/icone_pequeno"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/icone_sair"
+                    app:tint="@color/erro" />
+
+                <TextView
+                    style="@style/Texto.Pulso.Corpo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espaco_16"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/jakarta_medium"
+                    android:text="@string/sair"
+                    android:textColor="@color/erro" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>
