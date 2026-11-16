@@ -11,6 +11,7 @@ data class Usuario(
 )
 
 data class Exercicio(
+    var id: String = "",
     var nome: String = "",
     var grupo: String = "",
     var carga: Double = 0.0,
