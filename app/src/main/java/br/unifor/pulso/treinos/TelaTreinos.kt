@@ -8,7 +8,9 @@ import br.unifor.pulso.comum.configurarNavegacao
 import br.unifor.pulso.comum.formatarCarga
 import br.unifor.pulso.comum.mostrarToast
 import br.unifor.pulso.dados.Exercicio
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.dados.Treino
+import br.unifor.pulso.dados.lerExercicio
 import br.unifor.pulso.databinding.ItemExercicioTreinoBinding
 import br.unifor.pulso.databinding.ItemGrupoTreinoBinding
 import br.unifor.pulso.databinding.TelaTreinosBinding
@@ -29,7 +31,29 @@ class TelaTreinos : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        montarLista()
+        carregarTreinos()
+    }
+
+    private fun carregarTreinos() {
+        Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("exercicios").get()
+            .addOnSuccessListener { resultado ->
+                treinos.clear()
+                for (documento in resultado.documents) {
+                    val nomeDoTreino = documento.getString("treino") ?: ""
+                    adicionarNoTreino(nomeDoTreino, lerExercicio(documento))
+                }
+                montarLista()
+            }
+    }
+
+    private fun adicionarNoTreino(nomeDoTreino: String, exercicio: Exercicio) {
+        for (treino in treinos) {
+            if (treino.grupo == nomeDoTreino) {
+                treino.exercicios = treino.exercicios + exercicio
+                return
+            }
+        }
+        treinos.add(Treino(grupo = nomeDoTreino, exercicios = listOf(exercicio)))
     }
 
     private fun montarLista() {
@@ -48,20 +72,21 @@ class TelaTreinos : AppCompatActivity() {
                 val linha = ItemExercicioTreinoBinding.inflate(layoutInflater, cartao.listaExercicios, true)
                 linha.texto.text = getString(R.string.exercicio_carga_repeticoes, exercicio.nome, formatarCarga(exercicio.carga), exercicio.repeticoes)
 
-                if (exercicio == editado) {
+                if (exercicio.id == editado?.id) {
                     linha.texto.setTextColor(getColor(R.color.anil))
                 }
 
                 linha.botaoEditar.setOnClickListener {
                     FolhaEditarCarga(this, exercicio) { cargaSalva(exercicio) }.mostrar()
-                
-                
                 }
             }
         }
     }
 
     private fun cargaSalva(exercicio: Exercicio) {
+        Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("exercicios").document(exercicio.id)
+            .update("carga", exercicio.carga)
+
         editado = exercicio
         montarLista()
         val mensagem = getString(R.string.carga_atualizada, exercicio.nome, formatarCarga(exercicio.carga))
