@@ -29,6 +29,11 @@ class TelaExecucaoTreino : AppCompatActivity() {
         binding.textoTempo.text = "0:45"
         binding.anelDescanso.progress = 750
 
+        binding.botaoFechar.setOnClickListener {
+            setResult(RESULT_OK)
+            finish()
+        }
+
         binding.botaoAcao.setOnClickListener { proximoExercicio() }
         binding.botaoVoltarInicio.setOnClickListener { finish() }
         binding.linkHistorico.setOnClickListener {
@@ -99,23 +104,22 @@ class TelaExecucaoTreino : AppCompatActivity() {
         for (exercicio in exercicios) {
             series = series + exercicio.series
             volume = volume + exercicio.carga * exercicio.repeticoes * exercicio.series
-
-
-            val treinoFeito = hashMapOf(
-                "treino" to "Treino de $grupo",
-                "detalhe" to "$minutos min · ${exercicios.size} exercícios",
-                "data" to System.currentTimeMillis(),
-            )
-            Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("historico").add(treinoFeito)
-
-            binding.textoResumo.text = getString(R.string.resumo_treino, grupo, minutos)
-            binding.textoTotalExercicios.text = exercicios.size.toString()
-            binding.textoTotalSeries.text = series.toString()
-            binding.textoVolume.text = getString(R.string.volume_kg, formatarCarga(volume))
-            binding.textoSequencia.text = resources.getQuantityString(R.plurals.sequencia_de_dias, 5, 5)
-            binding.textoMedalha.text = resources.getQuantityString(R.plurals.faltam_dias_medalha, 2, 2)
-            binding.execucao.visibility = View.GONE
-            binding.concluido.visibility = View.VISIBLE
         }
+
+        val treinoFeito = hashMapOf(
+            "treino" to "Treino de $grupo",
+            "detalhe" to "$minutos min · ${exercicios.size} exercícios",
+            "data" to System.currentTimeMillis(),
+        )
+        Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("historico").add(treinoFeito)
+
+        binding.textoResumo.text = getString(R.string.resumo_treino, grupo, minutos)
+        binding.textoTotalExercicios.text = exercicios.size.toString()
+        binding.textoTotalSeries.text = series.toString()
+        binding.textoVolume.text = getString(R.string.volume_kg, formatarCarga(volume))
+        binding.textoSequencia.text = resources.getQuantityString(R.plurals.sequencia_de_dias, 5, 5)
+        binding.textoMedalha.text = resources.getQuantityString(R.plurals.faltam_dias_medalha, 2, 2)
+        binding.execucao.visibility = View.GONE
+        binding.concluido.visibility = View.VISIBLE
     }
 }
