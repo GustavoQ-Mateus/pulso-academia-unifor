@@ -7,7 +7,9 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import br.unifor.pulso.R
-import br.unifor.pulso.dados.DadosMockados
+import br.unifor.pulso.dados.Firebase
+import br.unifor.pulso.dados.ResultadoConta
+import br.unifor.pulso.dados.senhaForte
 import br.unifor.pulso.databinding.TelaAlterarSenhaBinding
 import br.unifor.pulso.recuperarsenha.TelaRecuperarSenha
 
@@ -65,23 +67,29 @@ class TelaAlterarSenha : AppCompatActivity() {
     private fun alterarSenha() {
         val atual = binding.campoSenhaAtual.text.toString()
         val nova = binding.campoNovaSenha.text.toString()
-        var tudoCerto = true
 
         binding.layoutSenhaAtual.error = null
         binding.layoutNovaSenha.error = null
 
-        if (atual != DadosMockados.senha) {
-            binding.layoutSenhaAtual.error = getString(R.string.erro_senha_atual)
-            tudoCerto = false
-        }
-        if (nova == DadosMockados.senha) {
-            binding.layoutNovaSenha.error = getString(R.string.erro_senha_repetida)
-            tudoCerto = false
+        if (!senhaForte(nova)) {
+            binding.layoutNovaSenha.error = getString(R.string.erro_senha_fraca)
+            return
         }
 
-        if (tudoCerto) {
-            DadosMockados.senha = nova
-            finish()
+        binding.botaoAlterar.isEnabled = false
+
+        Firebase.alterarSenha(atual, nova) { resultado ->
+            when (resultado) {
+                ResultadoConta.OK -> finish()
+                ResultadoConta.SENHA_INCORRETA -> {
+                    binding.layoutSenhaAtual.error = getString(R.string.erro_senha_atual)
+                }
+                ResultadoConta.SENHA_REPETIDA -> {
+                    binding.layoutNovaSenha.error = getString(R.string.erro_senha_repetida)
+                }
+                else -> binding.layoutNovaSenha.error = getString(R.string.erro_conexao)
+            }
+            if (resultado != ResultadoConta.OK) binding.botaoAlterar.isEnabled = true
         }
     }
 }

@@ -3,7 +3,6 @@ package br.unifor.pulso.dados
 object DadosMockados {
 
     var nome = "Carla Luz"
-    var senha = "Pulso2026"
     var renovacaoDoPlano = "15/10/2026"
 
     val alunos = mutableListOf(

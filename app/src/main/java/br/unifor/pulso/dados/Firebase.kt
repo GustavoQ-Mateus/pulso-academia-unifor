@@ -1,11 +1,128 @@
 package br.unifor.pulso.dados
 
+import android.content.Context
+import android.content.SharedPreferences
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 
+enum class ResultadoConta {
+    OK,
+    EMAIL_JA_CADASTRADO,
+    NAO_ENCONTRADO,
+    SENHA_INCORRETA,
+    SENHA_REPETIDA,
+    FALHA,
+}
+
 object Firebase {
+    private lateinit var preferencias: SharedPreferences
+
     val banco: FirebaseFirestore get() = FirebaseFirestore.getInstance()
+
+    // O id do usuario e o proprio e-mail (minusculo), que e o id do documento em "usuarios".
     var idUsuario = ""
+        private set
+    var ehProfessor = false
+        private set
+
+    fun iniciar(contexto: Context) {
+        preferencias = contexto.getSharedPreferences("sessao", Context.MODE_PRIVATE)
+        idUsuario = preferencias.getString("idUsuario", "") ?: ""
+        ehProfessor = preferencias.getBoolean("professor", false)
+        val nome = preferencias.getString("nome", "") ?: ""
+        if (nome.isNotEmpty()) DadosMockados.nome = nome
+    }
+
+    val logado: Boolean get() = idUsuario.isNotEmpty()
+
+    private fun usuarios() = banco.collection("usuarios")
+
+    private fun guardarSessao(documento: DocumentSnapshot) {
+        idUsuario = documento.id
+        ehProfessor = documento.getBoolean("professor") ?: false
+        val nome = documento.getString("nome") ?: ""
+        if (nome.isNotEmpty()) DadosMockados.nome = nome
+        preferencias.edit()
+            .putString("idUsuario", idUsuario)
+            .putBoolean("professor", ehProfessor)
+            .putString("nome", nome)
+            .apply()
+    }
+
+    fun sair() {
+        idUsuario = ""
+        ehProfessor = false
+        preferencias.edit().clear().apply()
+    }
+
+    fun cadastrar(nome: String, email: String, senha: String, aoTerminar: (ResultadoConta) -> Unit) {
+        val referencia = usuarios().document(email.trim().lowercase())
+        val dados = hashMapOf(
+            "nome" to nome.trim(),
+            "email" to email.trim().lowercase(),
+            "senha" to senha,
+            "matricula" to "",
+            "professor" to false,
+            "ativo" to true,
+            "renovacaoDoPlano" to "",
+        )
+        banco.runTransaction { transacao ->
+            if (transacao.get(referencia).exists()) {
+                false
+            } else {
+                transacao.set(referencia, dados)
+                true
+            }
+        }.addOnSuccessListener { criado ->
+            if (!criado) {
+                aoTerminar(ResultadoConta.EMAIL_JA_CADASTRADO)
+                return@addOnSuccessListener
+            }
+            referencia.get()
+                .addOnSuccessListener { guardarSessao(it); aoTerminar(ResultadoConta.OK) }
+                .addOnFailureListener { aoTerminar(ResultadoConta.FALHA) }
+        }.addOnFailureListener { aoTerminar(ResultadoConta.FALHA) }
+    }
+
+    fun entrar(email: String, senha: String, aoTerminar: (ResultadoConta) -> Unit) {
+        usuarios().document(email.trim().lowercase()).get()
+            .addOnSuccessListener { documento ->
+                if (documento.exists() && documento.getString("senha") == senha) {
+                    guardarSessao(documento)
+                    aoTerminar(ResultadoConta.OK)
+                } else {
+                    aoTerminar(ResultadoConta.SENHA_INCORRETA)
+                }
+            }
+            .addOnFailureListener { aoTerminar(ResultadoConta.FALHA) }
+    }
+
+    fun emailCadastrado(email: String, aoTerminar: (ResultadoConta) -> Unit) {
+        usuarios().document(email.trim().lowercase()).get()
+            .addOnSuccessListener {
+                aoTerminar(if (it.exists()) ResultadoConta.OK else ResultadoConta.NAO_ENCONTRADO)
+            }
+            .addOnFailureListener { aoTerminar(ResultadoConta.FALHA) }
+    }
+
+    fun alterarSenha(atual: String, nova: String, aoTerminar: (ResultadoConta) -> Unit) {
+        val referencia = usuarios().document(idUsuario)
+        referencia.get()
+            .addOnSuccessListener { documento ->
+                when {
+                    documento.getString("senha") != atual -> aoTerminar(ResultadoConta.SENHA_INCORRETA)
+                    nova == atual -> aoTerminar(ResultadoConta.SENHA_REPETIDA)
+                    else -> referencia.update("senha", nova)
+                        .addOnSuccessListener { aoTerminar(ResultadoConta.OK) }
+                        .addOnFailureListener { aoTerminar(ResultadoConta.FALHA) }
+                }
+            }
+            .addOnFailureListener { aoTerminar(ResultadoConta.FALHA) }
+    }
+}
+
+fun senhaForte(senha: String): Boolean {
+    return senha.length >= 8 && senha.any { it.isDigit() } && senha.any { it.isUpperCase() }
 }
 
 fun lerExercicio(documento: DocumentSnapshot): Exercicio {

@@ -2,12 +2,13 @@ package br.unifor.pulso.login
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
+import android.util.Patterns
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
 import br.unifor.pulso.admin.TelaDashboard
 import br.unifor.pulso.cadastro.TelaCadastro
+import br.unifor.pulso.dados.Firebase
+import br.unifor.pulso.dados.ResultadoConta
 import br.unifor.pulso.databinding.TelaLoginBinding
 import br.unifor.pulso.inicio.TelaInicio
 import br.unifor.pulso.recuperarsenha.TelaRecuperarSenha
@@ -27,20 +28,18 @@ class TelaLogin : AppCompatActivity() {
         binding.linkCadastro.setOnClickListener {
             startActivity(Intent(this, TelaCadastro::class.java))
         }
-        binding.botaoEntrar.setOnClickListener { entrar() 
-        }
-
+        binding.botaoEntrar.setOnClickListener { entrar() }
     }
 
     private fun entrar() {
-        val email = binding.campoEmail.text.toString()
+        val email = binding.campoEmail.text.toString().trim()
         val senha = binding.campoSenha.text.toString()
 
         binding.layoutEmail.error = null
         binding.layoutSenha.error = null
 
-        if (email.isEmpty() || senha.isEmpty()) {
-            if (email.isEmpty()) {
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches() || senha.isEmpty()) {
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 binding.layoutEmail.error = getString(R.string.erro_email_invalido)
             }
             if (senha.isEmpty()) {
@@ -48,21 +47,42 @@ class TelaLogin : AppCompatActivity() {
             }
             return
         }
-        val ehProfessor = email == "ronnison@unifor.br"
 
-        binding.botaoEntrar.setText(R.string.entrando)
-        binding.botaoEntrar.icon = criarIndicador()
-        binding.linkEsqueceuSenha.alpha = 0.4f
-        binding.rodape.alpha = 0.4f
+        mostrarCarregando(true)
 
-        Handler(Looper.getMainLooper()).postDelayed({
-            var intent = Intent(this, TelaInicio::class.java)
-            if (ehProfessor) {
-                intent = Intent(this, TelaDashboard::class.java)
+        Firebase.entrar(email, senha) { resultado ->
+            when (resultado) {
+                ResultadoConta.OK -> {
+                    var intent = Intent(this, TelaInicio::class.java)
+                    if (Firebase.ehProfessor) {
+                        intent = Intent(this, TelaDashboard::class.java)
+                    }
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    startActivity(intent)
+                }
+                ResultadoConta.SENHA_INCORRETA -> {
+                    mostrarCarregando(false)
+                    binding.layoutSenha.error = getString(R.string.erro_credenciais)
+                }
+                else -> {
+                    mostrarCarregando(false)
+                    binding.layoutSenha.error = getString(R.string.erro_conexao)
+                }
             }
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            startActivity(intent)
-        }, 1000)
+        }
+    }
+
+    private fun mostrarCarregando(carregando: Boolean) {
+        binding.botaoEntrar.isEnabled = !carregando
+        if (carregando) {
+            binding.botaoEntrar.setText(R.string.entrando)
+            binding.botaoEntrar.icon = criarIndicador()
+        } else {
+            binding.botaoEntrar.setText(R.string.entrar)
+            binding.botaoEntrar.icon = null
+        }
+        binding.linkEsqueceuSenha.alpha = if (carregando) 0.4f else 1f
+        binding.rodape.alpha = if (carregando) 0.4f else 1f
     }
 
     private fun criarIndicador(): IndeterminateDrawable<CircularProgressIndicatorSpec> {
