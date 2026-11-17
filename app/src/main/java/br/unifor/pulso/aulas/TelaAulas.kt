@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
 import br.unifor.pulso.comum.configurarNavegacao
 import br.unifor.pulso.dados.Aula
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.ItemAulaBinding
 import br.unifor.pulso.databinding.ItemChipDiaBinding
 import br.unifor.pulso.databinding.TelaAulasBinding
@@ -17,16 +18,14 @@ class TelaAulas : AppCompatActivity() {
     private lateinit var binding: TelaAulasBinding
     private var temInternet = true
     private val aulas = mutableListOf<Aula>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = TelaAulasBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-
         configurarNavegacao(this, binding.navegacao, R.id.navAulas)
         binding.botaoTentar.setOnClickListener { conferirInternet() }
-
-
 
         val dias = listOf("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom")
         for (dia in dias) {
@@ -42,7 +41,6 @@ class TelaAulas : AppCompatActivity() {
     }
 
     private fun conferirInternet() {
-
         val conexao = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
         temInternet = conexao.activeNetwork != null
         if (temInternet) {
@@ -50,7 +48,37 @@ class TelaAulas : AppCompatActivity() {
         } else {
             binding.bannerSemConexao.visibility = View.VISIBLE
         }
-        mostrarAulas()
+        carregarAulas()
+    }
+
+    private fun carregarAulas() {
+        Firebase.banco.collection("aulas").get()
+            .addOnSuccessListener { resultado ->
+                aulas.clear()
+                for (documento in resultado.documents) {
+                    val inscritos = mutableListOf<String>()
+                    val lista = documento.get("inscritos") as? List<*> ?: listOf<String>()
+                    for (item in lista) {
+                        inscritos.add(item.toString())
+                    }
+
+                    val aula = Aula(
+                        id = documento.id,
+                        servico = documento.getString("servico") ?: "",
+                        horario = documento.getString("horario") ?: "",
+                        instrutor = documento.getString("instrutor") ?: "",
+                        totalDeVagas = (documento.getLong("totalDeVagas") ?: 0).toInt(),
+                        inscritos = inscritos,
+                        data = documento.getString("data") ?: "",
+                        sala = documento.getString("sala") ?: "",
+                    )
+                    aula.vagas = aula.totalDeVagas - inscritos.size
+                    aula.inscrito = inscritos.contains(Firebase.idUsuario)
+                    aulas.add(aula)
+                }
+                mostrarAulas()
+            }
+            .addOnFailureListener { mostrarAulas() }
     }
 
     private fun mostrarAulas() {
@@ -86,24 +114,24 @@ class TelaAulas : AppCompatActivity() {
             }
 
             cartao.botaoInscrever.setOnClickListener {
-                FolhaConfirmarInscricao(this, aula) { mostrarAulas() }.mostrar()
+                FolhaConfirmarInscricao(this, aula) { carregarAulas() }.mostrar()
             }
             cartao.botaoSair.setOnClickListener { sairDaAula(aula) }
         }
     }
 
     private fun sairDaAula(aula: Aula) {
-        aula.inscrito = false
-        aula.vagas = aula.vagas + 1
+        salvarInscritos(aula, aula.inscritos - Firebase.idUsuario)
 
-        mostrarAulas()
         val snackbar = Snackbar.make(binding.root, getString(R.string.inscricao_cancelada, aula.servico), Snackbar.LENGTH_LONG)
         snackbar.setAnchorView(binding.navegacao)
-        snackbar.setAction(R.string.desfazer) {
-            aula.inscrito = true
-            aula.vagas = aula.vagas - 1
-            mostrarAulas()
-        }
+        snackbar.setAction(R.string.desfazer) { salvarInscritos(aula, aula.inscritos + Firebase.idUsuario) }
         snackbar.show()
+    }
+
+    private fun salvarInscritos(aula: Aula, inscritos: List<String>) {
+        Firebase.banco.collection("aulas").document(aula.id)
+            .update("inscritos", inscritos)
+            .addOnSuccessListener { carregarAulas() }
     }
 }

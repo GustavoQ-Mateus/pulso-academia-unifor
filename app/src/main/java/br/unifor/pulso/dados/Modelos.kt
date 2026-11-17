@@ -34,6 +34,7 @@ data class Aula(
     var vagas: Int = 0,
     var totalDeVagas: Int = 0,
     var inscrito: Boolean = false,
+    var inscritos: List<String> = listOf(),
     var data: String = "",
     var sala: String = "",
 )
