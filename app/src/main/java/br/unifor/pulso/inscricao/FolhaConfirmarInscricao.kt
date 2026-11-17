@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.agenda.TelaAgenda
 import br.unifor.pulso.R
 import br.unifor.pulso.dados.Aula
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.FolhaConfirmarInscricaoBinding
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
@@ -29,11 +30,16 @@ class FolhaConfirmarInscricao(
         folha.botaoFechar.setOnClickListener { dialogo.dismiss() }
         folha.linkVoltar.setOnClickListener { dialogo.dismiss() }
         folha.botaoConfirmar.setOnClickListener {
-            aula.inscrito = true
-            aula.vagas = aula.vagas - 1
-            dialogo.dismiss()
-            aoConfirmar()
-            tela.startActivity(Intent(tela, TelaAgenda::class.java))
+            folha.botaoConfirmar.isEnabled = false
+
+            Firebase.banco.collection("aulas").document(aula.id)
+                .update("inscritos", aula.inscritos + Firebase.idUsuario)
+                .addOnSuccessListener {
+                    dialogo.dismiss()
+                    aoConfirmar()
+                    tela.startActivity(Intent(tela, TelaAgenda::class.java))
+                }
+                .addOnFailureListener { folha.botaoConfirmar.isEnabled = true }
         }
 
         dialogo.show()
