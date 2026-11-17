@@ -23,6 +23,7 @@ class TelaHistorico : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = TelaHistoricoBinding.inflate(layoutInflater)
+        setContentView(binding.root)
         configurarNavegacao(this, binding.navegacao, R.id.navTreinos)
         binding.botaoTreinoDeHoje.setOnClickListener { finish() }
         carregarHistorico()
