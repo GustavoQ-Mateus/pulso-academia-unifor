@@ -26,8 +26,8 @@ class TelaRecuperarSenha : AppCompatActivity() {
 
     private fun enviarLink() {
         val email = binding.campoEmail.text.toString().trim()
-
         binding.layoutEmail.error = null
+
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             binding.layoutEmail.error = getString(R.string.erro_email_invalido)
             return
@@ -39,16 +39,18 @@ class TelaRecuperarSenha : AppCompatActivity() {
         Firebase.emailCadastrado(email) { resultado ->
             binding.botaoEnviar.isEnabled = true
             when (resultado) {
-                ResultadoConta.OK -> {
-                    binding.textoLinkEnviado.text = getString(R.string.texto_link_enviado, email)
-                    binding.formulario.visibility = View.GONE
-                    binding.confirmacao.visibility = View.VISIBLE
-                }
+                ResultadoConta.OK -> mostrarConfirmacao(email)
                 ResultadoConta.NAO_ENCONTRADO -> {
                     binding.layoutEmail.error = getString(R.string.erro_email_nao_encontrado)
                 }
                 else -> binding.layoutEmail.error = getString(R.string.erro_conexao)
             }
         }
+    }
+
+    private fun mostrarConfirmacao(email: String) {
+        binding.textoLinkEnviado.text = getString(R.string.texto_link_enviado, email)
+        binding.formulario.visibility = View.GONE
+        binding.confirmacao.visibility = View.VISIBLE
     }
 }
