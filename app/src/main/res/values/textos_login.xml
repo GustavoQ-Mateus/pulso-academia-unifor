@@ -7,6 +7,7 @@
     <string name="nao_tem_conta">Não tem uma conta?</string>
     <string name="cadastre_se">Cadastre-se</string>
     <string name="erro_credenciais">E-mail ou senha incorretos</string>
+    <string name="erro_conexao">Não foi possível conectar. Tente novamente.</string>
     <string name="erro_informe_senha">Informe sua senha</string>
     <string name="rotulo_senha">Senha</string>
     <string name="placeholder_senha">••••••••</string>

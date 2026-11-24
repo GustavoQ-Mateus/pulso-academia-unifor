@@ -1,10 +1,12 @@
 package br.unifor.pulso.recuperarsenha
 
 import android.os.Bundle
+import android.util.Patterns
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
 import br.unifor.pulso.dados.Firebase
+import br.unifor.pulso.dados.ResultadoConta
 import br.unifor.pulso.databinding.TelaRecuperarSenhaBinding
 
 class TelaRecuperarSenha : AppCompatActivity() {
@@ -26,21 +28,24 @@ class TelaRecuperarSenha : AppCompatActivity() {
         val email = binding.campoEmail.text.toString().trim()
         binding.layoutEmail.error = null
 
-        if (email.isBlank()) {
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             binding.layoutEmail.error = getString(R.string.erro_email_invalido)
             return
         }
 
-        Firebase.banco.collection("usuarios").get()
-            .addOnSuccessListener { resultado ->
-                for (documento in resultado.documents) {
-                    if (documento.getString("email") == email) {
-                        mostrarConfirmacao(email)
-                        return@addOnSuccessListener
-                    }
+        binding.botaoEnviar.isEnabled = false
+
+        // Sem Firebase Auth nao ha envio real de e-mail: so confirma que a conta existe.
+        Firebase.emailCadastrado(email) { resultado ->
+            binding.botaoEnviar.isEnabled = true
+            when (resultado) {
+                ResultadoConta.OK -> mostrarConfirmacao(email)
+                ResultadoConta.NAO_ENCONTRADO -> {
+                    binding.layoutEmail.error = getString(R.string.erro_email_nao_encontrado)
                 }
-                binding.layoutEmail.error = getString(R.string.erro_email_nao_encontrado)
+                else -> binding.layoutEmail.error = getString(R.string.erro_conexao)
             }
+        }
     }
 
     private fun mostrarConfirmacao(email: String) {
