@@ -27,7 +27,9 @@ class TelaPagamentoPix : AppCompatActivity() {
         }
 
         espera.postDelayed({
-            startActivity(Intent(this, TelaPagamentoConfirmado::class.java))
+            val confirmado = Intent(this, TelaPagamentoConfirmado::class.java)
+            confirmado.putExtra("metodo", "Pix")
+            startActivity(confirmado)
             finish()
         }, 4000)
     }

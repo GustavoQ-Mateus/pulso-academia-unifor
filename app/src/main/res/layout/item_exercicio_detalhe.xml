@@ -51,6 +51,11 @@
             android:background="@drawable/fundo_player"
             android:visibility="gone">
 
+            <VideoView
+                android:id="@+id/video"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center" />
 
             <ImageButton
                 android:id="@+id/botaoReproduzir"

@@ -33,7 +33,9 @@ class TelaMetodoPagamento : AppCompatActivity() {
                 startActivity(Intent(this, TelaPagamentoPix::class.java))
             }
             if (escolhida == "boleto") {
-                startActivity(Intent(this, TelaPagamentoConfirmado::class.java))
+                val confirmado = Intent(this, TelaPagamentoConfirmado::class.java)
+                confirmado.putExtra("metodo", "Boleto")
+                startActivity(confirmado)
             }
             if (escolhida == "cartao") {
                 startActivity(Intent(this, TelaProcessandoPagamento::class.java))
