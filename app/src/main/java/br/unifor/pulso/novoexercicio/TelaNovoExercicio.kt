@@ -5,8 +5,7 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import br.unifor.pulso.R
-import br.unifor.pulso.dados.DadosMockados
-import br.unifor.pulso.dados.ExercicioCadastrado
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.ItemChipDiaBinding
 import br.unifor.pulso.databinding.TelaNovoExercicioBinding
 import com.google.android.material.chip.Chip
@@ -27,14 +26,24 @@ class TelaNovoExercicio : AppCompatActivity() {
             chip.text = grupo
         }
 
-        val aparelhos = DadosMockados.aparelhos.map { it.nome }.toTypedArray()
-        binding.campoAparelho.setSimpleItems(aparelhos)
+        carregarAparelhos()
 
         binding.campoNome.doAfterTextChanged { conferirFormulario() }
         binding.grupoMuscular.setOnCheckedStateChangeListener { _, _ -> conferirFormulario() }
         binding.grupoDificuldade.addOnButtonCheckedListener { _, _, _ -> conferirFormulario() }
 
         binding.botaoSalvar.setOnClickListener { salvar() }
+    }
+
+    private fun carregarAparelhos() {
+        Firebase.banco.collection("aparelhos").get()
+            .addOnSuccessListener { resultado ->
+                val nomes = mutableListOf<String>()
+                for (documento in resultado.documents) {
+                    nomes.add(documento.getString("nome") ?: "")
+                }
+                binding.campoAparelho.setSimpleItems(nomes.toTypedArray())
+            }
     }
 
     private fun formularioCompleto(): Boolean {
@@ -77,9 +86,20 @@ class TelaNovoExercicio : AppCompatActivity() {
             return
         }
 
-        val grupos = binding.grupoMuscular.checkedChipIds.map { findViewById<Chip>(it).text }
-        val nome = binding.campoNome.text.toString().trim()
-        DadosMockados.exerciciosCadastrados.add(ExercicioCadastrado(nome = nome, grupo = grupos.joinToString(", ")))
-        finish()
+        val grupos = mutableListOf<String>()
+        for (id in binding.grupoMuscular.checkedChipIds) {
+            grupos.add(findViewById<Chip>(id).text.toString())
+        }
+
+        val exercicio = hashMapOf(
+            "nome" to binding.campoNome.text.toString().trim(),
+            "grupo" to grupos.joinToString(", "),
+            "aparelho" to binding.campoAparelho.text.toString(),
+        )
+
+        binding.botaoSalvar.isEnabled = false
+        Firebase.banco.collection("exercicios").add(exercicio)
+            .addOnSuccessListener { finish() }
+            .addOnFailureListener { binding.botaoSalvar.isEnabled = true }
     }
 }
