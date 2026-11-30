@@ -8,7 +8,7 @@ import androidx.core.widget.doAfterTextChanged
 import br.unifor.pulso.R
 import br.unifor.pulso.comum.configurarNavegacaoAdmin
 import br.unifor.pulso.dados.Aparelho
-import br.unifor.pulso.dados.DadosMockados
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.FolhaStatusAparelhoBinding
 import br.unifor.pulso.databinding.ItemAparelhoBinding
 import br.unifor.pulso.databinding.ItemFormaPagamentoBinding
@@ -19,6 +19,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 class TelaAparelhos : AppCompatActivity() {
 
     private lateinit var binding: TelaAparelhosBinding
+    private val aparelhos = mutableListOf<Aparelho>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,14 +36,32 @@ class TelaAparelhos : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        mostrarAparelhos()
+        carregarAparelhos()
+    }
+
+    private fun carregarAparelhos() {
+        Firebase.banco.collection("aparelhos").get()
+            .addOnSuccessListener { resultado ->
+                aparelhos.clear()
+                for (documento in resultado.documents) {
+                    val aparelho = Aparelho(
+                        id = documento.id,
+                        nome = documento.getString("nome") ?: "",
+                        tipo = documento.getString("tipo") ?: "",
+                        patrimonio = documento.getString("patrimonio") ?: "",
+                        operacional = documento.getBoolean("operacional") ?: true,
+                    )
+                    aparelhos.add(aparelho)
+                }
+                mostrarAparelhos()
+            }
     }
 
     private fun mostrarAparelhos() {
         val busca = binding.campoBusca.text.toString().trim()
         binding.listaAparelhos.removeAllViews()
 
-        for (aparelho in DadosMockados.aparelhos) {
+        for (aparelho in aparelhos) {
             if (!aparelho.nome.contains(busca, ignoreCase = true)) {
                 continue
             }
@@ -94,9 +113,13 @@ class TelaAparelhos : AppCompatActivity() {
 
         folha.botaoFechar.setOnClickListener { dialogo.dismiss() }
         folha.botaoSalvar.setOnClickListener {
-            aparelho.operacional = operacional
-            dialogo.dismiss()
-            mostrarAparelhos()
+            folha.botaoSalvar.isEnabled = false
+            Firebase.banco.collection("aparelhos").document(aparelho.id)
+                .update("operacional", operacional)
+                .addOnSuccessListener {
+                    dialogo.dismiss()
+                    carregarAparelhos()
+                }
         }
 
         dialogo.show()

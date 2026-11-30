@@ -114,6 +114,8 @@ class TelaInicio : AppCompatActivity() {
                 FolhaEditarCarga(this, exercicio) { salvarCarga(exercicio) }.mostrar()
             }
         }
+        binding.proximoTreino1.root.visibility = View.INVISIBLE
+        binding.proximoTreino2.root.visibility = View.INVISIBLE
         if (treinos.size > 1) mostrarProximo(binding.proximoTreino1, treinos[1])
         if (treinos.size > 2) mostrarProximo(binding.proximoTreino2, treinos[2])
     }
@@ -131,6 +133,7 @@ class TelaInicio : AppCompatActivity() {
     }
 
     private fun mostrarProximo(cartao: ItemProximoTreinoBinding, treino: Treino) {
+        cartao.root.visibility = View.VISIBLE
         cartao.textoGrupo.text = treino.grupo
         cartao.root.setOnClickListener {
             val intent = Intent(this, TelaDetalheTreino::class.java)

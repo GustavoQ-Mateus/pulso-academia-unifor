@@ -7,7 +7,7 @@ import androidx.core.widget.doAfterTextChanged
 import br.unifor.pulso.R
 import br.unifor.pulso.comum.configurarNavegacaoAdmin
 import br.unifor.pulso.dados.Aula
-import br.unifor.pulso.dados.DadosMockados
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.FolhaExcluirAulaBinding
 import br.unifor.pulso.databinding.ItemAulaAdminBinding
 import br.unifor.pulso.databinding.TelaGestaoAulasBinding
@@ -17,6 +17,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 class TelaGestaoAulas : AppCompatActivity() {
 
     private lateinit var binding: TelaGestaoAulasBinding
+    private val aulas = mutableListOf<Aula>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,14 +34,32 @@ class TelaGestaoAulas : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        mostrarAulas()
+        carregarAulas()
+    }
+
+    private fun carregarAulas() {
+        Firebase.banco.collection("aulas").get()
+            .addOnSuccessListener { resultado ->
+                aulas.clear()
+                for (documento in resultado.documents) {
+                    val inscritos = documento.get("inscritos") as? List<*> ?: listOf<String>()
+                    val aula = Aula(
+                        id = documento.id,
+                        servico = documento.getString("servico") ?: "",
+                        totalDeVagas = (documento.getLong("totalDeVagas") ?: 0).toInt(),
+                    )
+                    aula.vagas = aula.totalDeVagas - inscritos.size
+                    aulas.add(aula)
+                }
+                mostrarAulas()
+            }
     }
 
     private fun mostrarAulas() {
         val busca = binding.campoBusca.text.toString().trim()
         binding.listaAulas.removeAllViews()
 
-        for (aula in DadosMockados.aulas) {
+        for (aula in aulas) {
             if (!aula.servico.contains(busca, ignoreCase = true)) {
                 continue
             }
@@ -65,9 +84,12 @@ class TelaGestaoAulas : AppCompatActivity() {
 
         folha.botaoCancelar.setOnClickListener { dialogo.dismiss() }
         folha.botaoExcluir.setOnClickListener {
-            DadosMockados.aulas.remove(aula)
-            dialogo.dismiss()
-            mostrarAulas()
+            folha.botaoExcluir.isEnabled = false
+            Firebase.banco.collection("aulas").document(aula.id).delete()
+                .addOnSuccessListener {
+                    dialogo.dismiss()
+                    carregarAulas()
+                }
         }
 
         dialogo.show()
