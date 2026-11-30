@@ -5,22 +5,17 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
 import br.unifor.pulso.comum.configurarNavegacao
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.ItemNotificacaoBinding
 import br.unifor.pulso.databinding.TelaNotificacoesBinding
 
-data class Notificacao(val titulo: String, val descricao: String, val tempo: String, val icone: Int, val lida: Boolean)
+data class Notificacao(val id: String, val titulo: String, val descricao: String, val tempo: String, val tipo: String, val lida: Boolean)
 
 class TelaNotificacoes : AppCompatActivity() {
 
     private lateinit var binding: TelaNotificacoesBinding
-
-    private val notificacoes = listOf(
-        Notificacao("Treino de perna hoje", "Faça seu exercício diário", "Há 2 horas", R.drawable.icone_halter, false),
-        Notificacao("Treino de peito hoje", "Faça seu exercício diário", "Há 1 dia", R.drawable.icone_halter, true),
-        Notificacao("Treino de costas hoje", "Faça seu exercício diário", "Há 2 dias", R.drawable.icone_halter, true),
-        Notificacao("Conheça o Funcional", "Faça uma aula experimental", "Há 2 dias", R.drawable.icone_informacao, false),
-        Notificacao("Verifique sua conta", "Verificação de conta", "Há 3 dias", R.drawable.icone_circulo, true),
-    )
+    private val notificacoes = mutableListOf<Notificacao>()
+    private var soNaoLidas = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,20 +25,70 @@ class TelaNotificacoes : AppCompatActivity() {
         configurarNavegacao(this, binding.navegacao, R.id.navNotificacoes)
 
         binding.chipTodas.setOnClickListener {
-            binding.areaLista.visibility = View.VISIBLE
-            binding.estadoVazio.visibility = View.GONE
+            soNaoLidas = false
+            mostrarNotificacoes()
         }
         binding.chipNaoLidas.setOnClickListener {
-            binding.areaLista.visibility = View.GONE
-            binding.estadoVazio.visibility = View.VISIBLE
+            soNaoLidas = true
+            mostrarNotificacoes()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        carregarNotificacoes()
+    }
+
+    private fun carregarNotificacoes() {
+        Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("notificacoes").get()
+            .addOnSuccessListener { resultado ->
+                notificacoes.clear()
+                for (documento in resultado.documents) {
+                    val notificacao = Notificacao(
+                        documento.id,
+                        documento.getString("titulo") ?: "",
+                        documento.getString("descricao") ?: "",
+                        documento.getString("tempo") ?: "",
+                        documento.getString("tipo") ?: "",
+                        documento.getBoolean("lida") ?: false,
+                    )
+                    notificacoes.add(notificacao)
+                }
+                mostrarNotificacoes()
+            }
+    }
+
+    private fun mostrarNotificacoes() {
+        binding.listaNotificacoes.removeAllViews()
+
+        val visiveis = mutableListOf<Notificacao>()
+        for (notificacao in notificacoes) {
+            if (!soNaoLidas || !notificacao.lida) {
+                visiveis.add(notificacao)
+            }
         }
 
-        for (notificacao in notificacoes) {
+        if (visiveis.isEmpty()) {
+            binding.areaLista.visibility = View.GONE
+            binding.estadoVazio.visibility = View.VISIBLE
+            return
+        }
+        binding.areaLista.visibility = View.VISIBLE
+        binding.estadoVazio.visibility = View.GONE
+
+        for (notificacao in visiveis) {
             val item = ItemNotificacaoBinding.inflate(layoutInflater, binding.listaNotificacoes, true)
             item.textoTitulo.text = notificacao.titulo
             item.textoDescricao.text = notificacao.descricao
             item.textoTempo.text = notificacao.tempo
-            item.icone.setImageResource(notificacao.icone)
+
+            if (notificacao.tipo == "treino") {
+                item.icone.setImageResource(R.drawable.icone_halter)
+            } else if (notificacao.tipo == "aula") {
+                item.icone.setImageResource(R.drawable.icone_informacao)
+            } else {
+                item.icone.setImageResource(R.drawable.icone_circulo)
+            }
 
             if (notificacao.lida) {
                 item.root.setBackgroundResource(R.drawable.fundo_caixa)
@@ -52,7 +97,15 @@ class TelaNotificacoes : AppCompatActivity() {
             } else {
                 item.icone.setBackgroundResource(R.drawable.fundo_circulo_anil)
                 item.icone.setColorFilter(getColor(R.color.branco))
+                item.root.setOnClickListener { marcarComoLida(notificacao) }
             }
         }
+    }
+
+    private fun marcarComoLida(notificacao: Notificacao) {
+        Firebase.banco.collection("usuarios").document(Firebase.idUsuario)
+            .collection("notificacoes").document(notificacao.id)
+            .update("lida", true)
+            .addOnSuccessListener { carregarNotificacoes() }
     }
 }
