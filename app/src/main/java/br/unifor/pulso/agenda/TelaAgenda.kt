@@ -4,12 +4,12 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
 import br.unifor.pulso.comum.configurarNavegacao
-import br.unifor.pulso.dados.DadosMockados
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.ItemCompromissoBinding
 import br.unifor.pulso.databinding.ItemDiaSemanaBinding
 import br.unifor.pulso.databinding.TelaAgendaBinding
 
-data class Compromisso(val hora: String, val titulo: String, val detalhe: String, val ehTreino: Boolean)
+data class Compromisso(val hora: String, val titulo: String, val detalhe: String)
 
 class TelaAgenda : AppCompatActivity() {
 
@@ -34,36 +34,44 @@ class TelaAgenda : AppCompatActivity() {
                 dia.textoNumero.setTextColor(getColor(R.color.branco))
             }
         }
-
     }
 
     override fun onResume() {
         super.onResume()
-        binding.listaCompromissos.removeAllViews()
+        carregarCompromissos()
+    }
 
-        val compromissos = mutableListOf(Compromisso("07:00", "Treino de Perna", "Musculação · 48 min estimado", true))
-        for (aula in DadosMockados.aulas) {
-            if (aula.inscrito) {
-                val hora = aula.horario.substringBefore(" ")
-                compromissos.add(Compromisso(hora, "Aula de " + aula.servico, "Instrutor " + aula.instrutor + " · " + aula.sala, false))
+    private fun carregarCompromissos() {
+        Firebase.banco.collection("aulas").get()
+            .addOnSuccessListener { resultado ->
+                val compromissos = mutableListOf<Compromisso>()
+
+                for (documento in resultado.documents) {
+                    val inscritos = documento.get("inscritos") as? List<*> ?: listOf<String>()
+                    if (inscritos.contains(Firebase.idUsuario)) {
+                        val horario = documento.getString("horario") ?: ""
+                        val servico = documento.getString("servico") ?: ""
+                        val instrutor = documento.getString("instrutor") ?: ""
+                        val sala = documento.getString("sala") ?: ""
+                        compromissos.add(Compromisso(horario.substringBefore(" "), "Aula de " + servico, "Instrutor " + instrutor + " · " + sala))
+                    }
+                }
+
+                mostrarCompromissos(compromissos)
             }
-        }
+    }
+
+    private fun mostrarCompromissos(compromissos: List<Compromisso>) {
+        binding.listaCompromissos.removeAllViews()
 
         for (compromisso in compromissos) {
             val item = ItemCompromissoBinding.inflate(layoutInflater, binding.listaCompromissos, true)
             item.textoHora.text = compromisso.hora
             item.textoTitulo.text = compromisso.titulo
             item.textoDetalhe.text = compromisso.detalhe
-
-            if (compromisso.ehTreino) {
-                item.icone.setBackgroundResource(R.drawable.fundo_quadrado_anil)
-                item.icone.setImageResource(R.drawable.icone_halter)
-                item.icone.setColorFilter(getColor(R.color.branco))
-            } else {
-                item.icone.setBackgroundResource(R.drawable.fundo_quadrado_azul)
-                item.icone.setImageResource(R.drawable.icone_calendario)
-                item.icone.setColorFilter(getColor(R.color.anil))
-            }
+            item.icone.setBackgroundResource(R.drawable.fundo_quadrado_azul)
+            item.icone.setImageResource(R.drawable.icone_calendario)
+            item.icone.setColorFilter(getColor(R.color.anil))
         }
     }
 }
