@@ -6,13 +6,17 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import br.unifor.pulso.BuildConfig
 import br.unifor.pulso.R
 import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.TelaGymBotBinding
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.GenerativeBackend
-import com.google.firebase.ai.type.content
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 
 class TelaGymBot : AppCompatActivity() {
 
@@ -28,10 +32,9 @@ class TelaGymBot : AppCompatActivity() {
         "Use só os dados do aluno que vêm junto com cada pergunta e não invente aulas nem exercícios. " +
         "Não dê orientação médica: para dor ou lesão, diga para falar com o professor."
 
-    private val modelo = com.google.firebase.Firebase.ai(backend = GenerativeBackend.googleAI())
-        .generativeModel(modelName = "gemini-3.8-flash", systemInstruction = content { text(instrucoes) })
+    private val endereco = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
 
-    private val conversa = modelo.startChat()
+    private val conversa = JSONArray()
     private var dadosDoAluno = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,7 +93,7 @@ class TelaGymBot : AppCompatActivity() {
         lifecycleScope.launch {
             var resposta = "Não consegui responder agora. Tente de novo em instantes."
             try {
-                resposta = conversa.sendMessage(pergunta).text ?: resposta
+                resposta = withContext(Dispatchers.IO) { perguntarAoGemini(pergunta) }
             } catch (erro: Exception) {
             }
 
@@ -100,6 +103,38 @@ class TelaGymBot : AppCompatActivity() {
             binding.botaoEnviar.isEnabled = true
             mensagemDoBot(resposta)
         }
+    }
+
+    private fun perguntarAoGemini(pergunta: String): String {
+        conversa.put(mensagem("user", pergunta))
+
+        val corpo = JSONObject()
+        corpo.put("system_instruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", instrucoes))))
+        corpo.put("contents", conversa)
+
+        val conexao = URL(endereco).openConnection() as HttpURLConnection
+        conexao.requestMethod = "POST"
+        conexao.doOutput = true
+        conexao.setRequestProperty("Content-Type", "application/json")
+        conexao.setRequestProperty("x-goog-api-key", BuildConfig.GEMINI_API_KEY)
+
+        try {
+            conexao.outputStream.use { it.write(corpo.toString().toByteArray()) }
+            val json = JSONObject(conexao.inputStream.bufferedReader().readText())
+            val resposta = json.getJSONArray("candidates").getJSONObject(0)
+                .getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text")
+            conversa.put(mensagem("model", resposta))
+            return resposta
+        } catch (erro: Exception) {
+            conversa.remove(conversa.length() - 1)
+            throw erro
+        } finally {
+            conexao.disconnect()
+        }
+    }
+
+    private fun mensagem(papel: String, texto: String): JSONObject {
+        return JSONObject().put("role", papel).put("parts", JSONArray().put(JSONObject().put("text", texto)))
     }
 
     private fun minhaMensagem(texto: String) {
