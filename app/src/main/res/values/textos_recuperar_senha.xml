@@ -6,5 +6,6 @@
     <string name="erro_email_nao_encontrado">E-mail não encontrado. Confira ou crie uma conta.</string>
     <string name="titulo_verifique_email">Verifique seu e-mail</string>
     <string name="texto_link_enviado">Enviamos um link de redefinição para %1$s. Ele expira em 30 minutos.</string>
-    <string name="reenviar_em">Não recebeu? Reenviar em 00:45</string>
+    <string name="reenviar_em">Não recebeu? Reenviar em %1$s</string>
+    <string name="reenviar">Não recebeu? Toque para reenviar</string>
 </resources>
