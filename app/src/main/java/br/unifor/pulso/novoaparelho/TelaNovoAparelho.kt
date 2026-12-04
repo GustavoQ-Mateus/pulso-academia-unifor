@@ -80,6 +80,7 @@ class TelaNovoAparelho : AppCompatActivity() {
             "patrimonio" to patrimonio,
             "setor" to binding.campoSetor.text.toString(),
             "operacional" to (binding.grupoStatus.checkedButtonId == R.id.botaoOperacional),
+            "observacao" to binding.campoObservacao.text.toString().trim(),
         )
 
         Firebase.banco.collection("aparelhos").add(aparelho)
