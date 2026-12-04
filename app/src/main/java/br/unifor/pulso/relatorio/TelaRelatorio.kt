@@ -6,44 +6,103 @@ import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
 import br.unifor.pulso.comum.configurarNavegacaoAdmin
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.ItemBarraGraficoBinding
 import br.unifor.pulso.databinding.ItemLinhaReciboBinding
 import br.unifor.pulso.databinding.TelaRelatorioBinding
+import java.util.Calendar
 
 class TelaRelatorio : AppCompatActivity() {
 
-    private val checkins = listOf(
-        Pair("S", 50),
-        Pair("T", 84),
-        Pair("Q", 70),
-        Pair("Q", 94),
-        Pair("S", 80),
-        Pair("S", 40),
-        Pair("D", 20),
-    )
+    private lateinit var binding: TelaRelatorioBinding
 
-    private val maisFrequentes = listOf(
-        Pair("Carla Luz", 22),
-        Pair("Matheus Lima", 19),
-        Pair("Arthur Diógenes", 17),
-    )
+    private val diasDaSemana = listOf(Calendar.MONDAY, Calendar.TUESDAY, Calendar.WEDNESDAY, Calendar.THURSDAY, Calendar.FRIDAY, Calendar.SATURDAY, Calendar.SUNDAY)
+    private val letras = listOf("S", "T", "Q", "Q", "S", "S", "D")
+    private val checkins = mutableListOf(0, 0, 0, 0, 0, 0, 0)
+    private val sessoesPorAluno = mutableListOf<Pair<String, Int>>()
+    private var totalDeAlunos = 0
+    private var respostas = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val binding = TelaRelatorioBinding.inflate(layoutInflater)
+        binding = TelaRelatorioBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         configurarNavegacaoAdmin(this, binding.navegacao, R.id.navAdminInicio)
         binding.botaoVoltar.setOnClickListener { finish() }
 
+        carregarAlunos()
+    }
+
+    private fun carregarAlunos() {
+        Firebase.banco.collection("usuarios").get()
+            .addOnSuccessListener { resultado ->
+                val alunos = mutableListOf<Pair<String, String>>()
+                for (documento in resultado.documents) {
+                    val professor = documento.getBoolean("professor") ?: false
+                    if (!professor) {
+                        alunos.add(Pair(documento.id, documento.getString("nome") ?: ""))
+                    }
+                }
+
+                if (alunos.isEmpty()) {
+                    mostrarRelatorio()
+                    return@addOnSuccessListener
+                }
+
+                totalDeAlunos = alunos.size
+                for (aluno in alunos) {
+                    Firebase.banco.collection("usuarios").document(aluno.first).collection("historico").get()
+                        .addOnSuccessListener { historico ->
+                            contarSessoes(aluno.second, historico.documents.size)
+                            for (sessao in historico.documents) {
+                                contarDia(sessao.getLong("data") ?: 0)
+                            }
+                            receberResposta()
+                        }
+                        .addOnFailureListener { receberResposta() }
+                }
+            }
+    }
+
+    private fun receberResposta() {
+        respostas = respostas + 1
+        if (respostas == totalDeAlunos) {
+            mostrarRelatorio()
+        }
+    }
+
+    private fun contarSessoes(nome: String, quantidade: Int) {
+        sessoesPorAluno.add(Pair(nome, quantidade))
+    }
+
+    private fun contarDia(data: Long) {
+        val calendario = Calendar.getInstance()
+        calendario.timeInMillis = data
+        val posicao = diasDaSemana.indexOf(calendario.get(Calendar.DAY_OF_WEEK))
+        checkins[posicao] = checkins[posicao] + 1
+    }
+
+    private fun mostrarRelatorio() {
         val densidade = resources.displayMetrics.density
-        for (dia in checkins) {
-            val coluna = ItemBarraGraficoBinding.inflate(layoutInflater, binding.grafico, true)
-            coluna.textoDia.text = dia.first
-            coluna.barra.layoutParams.height = (dia.second * densidade).toInt()
+        var maior = 1
+        for (quantidade in checkins) {
+            if (quantidade > maior) {
+                maior = quantidade
+            }
         }
 
-        for (aluno in maisFrequentes) {
+        binding.grafico.removeAllViews()
+        for (i in letras.indices) {
+            val coluna = ItemBarraGraficoBinding.inflate(layoutInflater, binding.grafico, true)
+            coluna.textoDia.text = letras[i]
+            coluna.barra.layoutParams.height = ((checkins[i] * 94 / maior + 4) * densidade).toInt()
+        }
+
+        sessoesPorAluno.sortByDescending { it.second }
+
+        binding.listaAlunos.removeAllViews()
+        for (aluno in sessoesPorAluno.take(3)) {
             val linha = ItemLinhaReciboBinding.inflate(layoutInflater, binding.listaAlunos, false)
             linha.divisor.visibility = View.GONE
             linha.root.setBackgroundResource(R.drawable.fundo_caixa)
