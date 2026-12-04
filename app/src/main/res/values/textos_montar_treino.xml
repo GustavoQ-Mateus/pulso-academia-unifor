@@ -19,4 +19,12 @@
     <string name="erro_dia_semana">Selecione ao menos um dia da semana</string>
     <string name="preencha_obrigatorios">Preencha os campos obrigatórios para salvar</string>
     <string name="treino_salvo">Treino salvo para %1$s</string>
+    <string name="repeticoes_rotulo">Repetições</string>
+    <string name="carga_kg_rotulo">Carga (kg)</string>
+    <string name="descanso_segundos_rotulo">Descanso (s)</string>
+    <string name="remover_exercicio">Remover do treino</string>
+    <string name="escolher_exercicio">Escolher exercício</string>
+    <string name="catalogo_vazio">Nenhum exercício cadastrado. Cadastre na Gestão de exercícios.</string>
+    <string name="erro_valor_obrigatorio">Obrigatório</string>
+    <string name="valor_segundos">%1$ds</string>
 </resources>
