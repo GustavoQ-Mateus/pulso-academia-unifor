@@ -7,7 +7,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import br.unifor.pulso.R
 import br.unifor.pulso.comum.configurarNavegacaoAdmin
-import br.unifor.pulso.dados.DadosMockados
+import br.unifor.pulso.dados.ExercicioCadastrado
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.ItemExercicioCadastradoBinding
 import br.unifor.pulso.databinding.TelaExerciciosBinding
 import br.unifor.pulso.novoexercicio.TelaNovoExercicio
@@ -15,6 +16,7 @@ import br.unifor.pulso.novoexercicio.TelaNovoExercicio
 class TelaExercicios : AppCompatActivity() {
 
     private lateinit var binding: TelaExerciciosBinding
+    private val exercicios = mutableListOf<ExercicioCadastrado>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,14 +33,30 @@ class TelaExercicios : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        mostrarExercicios()
+        carregarExercicios()
+    }
+
+    private fun carregarExercicios() {
+        Firebase.banco.collection("exercicios").get()
+            .addOnSuccessListener { resultado ->
+                exercicios.clear()
+                for (documento in resultado.documents) {
+                    val exercicio = ExercicioCadastrado(
+                        id = documento.id,
+                        nome = documento.getString("nome") ?: "",
+                        grupo = documento.getString("grupo") ?: "",
+                    )
+                    exercicios.add(exercicio)
+                }
+                mostrarExercicios()
+            }
     }
 
     private fun mostrarExercicios() {
         val busca = binding.campoBusca.text.toString().trim()
         binding.listaExercicios.removeAllViews()
 
-        for (exercicio in DadosMockados.exerciciosCadastrados) {
+        for (exercicio in exercicios) {
             if (!exercicio.nome.contains(busca, ignoreCase = true)) {
                 continue
             }
@@ -51,12 +69,16 @@ class TelaExercicios : AppCompatActivity() {
                 val menu = PopupMenu(this, cartao.botaoMenu)
                 menu.menu.add(R.string.excluir)
                 menu.setOnMenuItemClickListener {
-                    DadosMockados.exerciciosCadastrados.remove(exercicio)
-                    mostrarExercicios()
+                    excluir(exercicio)
                     true
                 }
                 menu.show()
             }
         }
+    }
+
+    private fun excluir(exercicio: ExercicioCadastrado) {
+        Firebase.banco.collection("exercicios").document(exercicio.id).delete()
+            .addOnSuccessListener { carregarExercicios() }
     }
 }
