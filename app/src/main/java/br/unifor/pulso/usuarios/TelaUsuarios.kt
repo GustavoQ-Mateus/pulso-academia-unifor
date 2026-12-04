@@ -7,7 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import br.unifor.pulso.R
 import br.unifor.pulso.comum.configurarNavegacaoAdmin
-import br.unifor.pulso.dados.DadosMockados
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.dados.Usuario
 import br.unifor.pulso.databinding.FolhaAcoesUsuarioBinding
 import br.unifor.pulso.databinding.FolhaExcluirContaBinding
@@ -20,6 +20,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 class TelaUsuarios : AppCompatActivity() {
 
     private lateinit var binding: TelaUsuariosBinding
+    private val alunos = mutableListOf<Usuario>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,14 +31,41 @@ class TelaUsuarios : AppCompatActivity() {
 
         binding.campoBusca.doAfterTextChanged { mostrarUsuarios() }
         binding.botaoLimparBusca.setOnClickListener { binding.campoBusca.text = null }
+    }
 
-        mostrarUsuarios()
+    override fun onResume() {
+        super.onResume()
+        carregarUsuarios()
+    }
+
+    private fun carregarUsuarios() {
+        Firebase.banco.collection("usuarios").get()
+            .addOnSuccessListener { resultado ->
+                alunos.clear()
+                for (documento in resultado.documents) {
+                    val professor = documento.getBoolean("professor") ?: false
+                    if (!professor) {
+                        val aluno = Usuario(
+                            id = documento.id,
+                            nome = documento.getString("nome") ?: "",
+                            email = documento.getString("email") ?: "",
+                            matricula = documento.getString("matricula") ?: "",
+                            ativo = documento.getBoolean("ativo") ?: true,
+                        )
+                        alunos.add(aluno)
+                    }
+                }
+                mostrarUsuarios()
+            }
     }
 
     private fun mostrarUsuarios() {
         val busca = binding.campoBusca.text.toString().trim()
-        val encontrados = DadosMockados.alunos.filter {
-            it.nome.contains(busca, ignoreCase = true) || it.matricula.contains(busca)
+        val encontrados = mutableListOf<Usuario>()
+        for (aluno in alunos) {
+            if (aluno.nome.contains(busca, ignoreCase = true) || aluno.matricula.contains(busca)) {
+                encontrados.add(aluno)
+            }
         }
 
         binding.listaUsuarios.removeAllViews()
@@ -67,7 +95,10 @@ class TelaUsuarios : AppCompatActivity() {
     }
 
     private fun iniciais(nome: String): String {
-        val partes = nome.split(" ")
+        val partes = nome.trim().split(" ")
+        if (partes.size == 1) {
+            return partes[0].take(1).uppercase()
+        }
         return (partes[0].take(1) + partes[partes.size - 1].take(1)).uppercase()
     }
 
@@ -90,9 +121,10 @@ class TelaUsuarios : AppCompatActivity() {
             abrir(TelaMontarTreino::class.java, aluno)
         }
         folha.acaoDesativar.setOnClickListener {
-            aluno.ativo = !aluno.ativo
             dialogo.dismiss()
-            mostrarUsuarios()
+            Firebase.banco.collection("usuarios").document(aluno.id)
+                .update("ativo", !aluno.ativo)
+                .addOnSuccessListener { carregarUsuarios() }
         }
         folha.acaoExcluir.setOnClickListener {
             dialogo.dismiss()
@@ -116,9 +148,12 @@ class TelaUsuarios : AppCompatActivity() {
         }
         folha.botaoCancelar.setOnClickListener { dialogo.dismiss() }
         folha.botaoExcluir.setOnClickListener {
-            DadosMockados.alunos.remove(aluno)
-            dialogo.dismiss()
-            mostrarUsuarios()
+            folha.botaoExcluir.isEnabled = false
+            Firebase.banco.collection("usuarios").document(aluno.id).delete()
+                .addOnSuccessListener {
+                    dialogo.dismiss()
+                    carregarUsuarios()
+                }
         }
 
         dialogo.show()
@@ -126,6 +161,7 @@ class TelaUsuarios : AppCompatActivity() {
 
     private fun abrir(tela: Class<*>, aluno: Usuario) {
         val intent = Intent(this, tela)
+        intent.putExtra("id", aluno.id)
         intent.putExtra("nome", aluno.nome)
         intent.putExtra("matricula", aluno.matricula)
         startActivity(intent)
