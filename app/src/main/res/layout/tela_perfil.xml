@@ -34,6 +34,7 @@
                     android:orientation="horizontal">
 
                     <TextView
+            android:id="@+id/textoIniciais"
                         style="@style/Texto.Pulso.Titulo"
                         android:layout_width="72dp"
                         android:layout_height="72dp"

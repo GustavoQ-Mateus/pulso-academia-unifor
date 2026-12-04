@@ -6,8 +6,9 @@ import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
 import br.unifor.pulso.avaliacao.TelaAvaliacaoFisica
 import br.unifor.pulso.comum.configurarNavegacao
+import br.unifor.pulso.comum.formatarCarga
 import br.unifor.pulso.configuracoes.TelaConfiguracoes
-import br.unifor.pulso.dados.DadosMockados
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.ItemObjetivoBinding
 import br.unifor.pulso.databinding.TelaPerfilBinding
 import br.unifor.pulso.editarperfil.TelaEditarPerfil
@@ -18,11 +19,6 @@ class TelaPerfil : AppCompatActivity() {
 
     private lateinit var binding: TelaPerfilBinding
 
-    private val objetivos = mutableListOf(
-        Objetivo("Peso", "62 kg → 58 kg", 55),
-        Objetivo("Leg Press", "80 kg → 100 kg", 80),
-    )
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = TelaPerfilBinding.inflate(layoutInflater)
@@ -30,13 +26,9 @@ class TelaPerfil : AppCompatActivity() {
 
         configurarNavegacao(this, binding.navegacao, R.id.navPerfil)
 
-        binding.medidaPeso.textoValor.text = "62 kg"
         binding.medidaPeso.textoRotulo.setText(R.string.peso)
-        binding.medidaAltura.textoValor.text = "1,65 m"
         binding.medidaAltura.textoRotulo.setText(R.string.altura)
-        binding.medidaImc.textoValor.text = "22,8"
         binding.medidaImc.textoRotulo.setText(R.string.imc)
-        binding.medidaGordura.textoValor.text = "18%"
         binding.medidaGordura.textoRotulo.setText(R.string.gordura)
 
         binding.cabecalhoPerfil.setOnClickListener {
@@ -50,21 +42,67 @@ class TelaPerfil : AppCompatActivity() {
         }
 
         binding.botaoNovoObjetivo.setOnClickListener {
-            FolhaNovoObjetivo(this) { novo ->
-                objetivos.add(novo)
-                mostrarObjetivos()
-            }.mostrar()
+            FolhaNovoObjetivo(this) { novo -> salvarObjetivo(novo) }.mostrar()
         }
-
-        mostrarObjetivos()
     }
 
     override fun onResume() {
         super.onResume()
-        binding.textoNome.text = DadosMockados.nome
+        carregarUsuario()
+        carregarObjetivos()
     }
 
-    private fun mostrarObjetivos() {
+    private fun carregarUsuario() {
+        Firebase.banco.collection("usuarios").document(Firebase.idUsuario).get()
+            .addOnSuccessListener { documento ->
+                val peso = documento.getDouble("peso") ?: 0.0
+                val altura = documento.getDouble("altura") ?: 0.0
+                val gordura = documento.getLong("gordura") ?: 0
+
+                val nome = documento.getString("nome") ?: ""
+                binding.textoNome.text = nome
+                binding.textoIniciais.text = iniciais(nome)
+                binding.medidaPeso.textoValor.text = formatarCarga(peso) + " kg"
+                binding.medidaAltura.textoValor.text = formatarCarga(altura) + " m"
+                binding.medidaGordura.textoValor.text = "$gordura%"
+
+                if (altura > 0) {
+                    val imc = peso / (altura * altura)
+                    binding.medidaImc.textoValor.text = String.format("%.1f", imc).replace('.', ',')
+                } else {
+                    binding.medidaImc.textoValor.text = "-"
+                }
+            }
+    }
+
+    private fun carregarObjetivos() {
+        Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("objetivos").get()
+            .addOnSuccessListener { resultado ->
+                val objetivos = mutableListOf<Objetivo>()
+                for (documento in resultado.documents) {
+                    val objetivo = Objetivo(
+                        documento.getString("nome") ?: "",
+                        documento.getString("faixa") ?: "",
+                        (documento.getLong("progresso") ?: 0).toInt(),
+                    )
+                    objetivos.add(objetivo)
+                }
+                mostrarObjetivos(objetivos)
+            }
+    }
+
+    private fun salvarObjetivo(objetivo: Objetivo) {
+        val dados = hashMapOf(
+            "nome" to objetivo.nome,
+            "faixa" to objetivo.faixa,
+            "progresso" to objetivo.progresso,
+        )
+
+        Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("objetivos").add(dados)
+            .addOnSuccessListener { carregarObjetivos() }
+    }
+
+    private fun mostrarObjetivos(objetivos: List<Objetivo>) {
         binding.listaObjetivos.removeAllViews()
 
         for (objetivo in objetivos) {
@@ -73,5 +111,13 @@ class TelaPerfil : AppCompatActivity() {
             cartao.textoFaixa.text = objetivo.faixa
             cartao.barraProgresso.progress = objetivo.progresso
         }
+    }
+
+    private fun iniciais(nome: String): String {
+        val partes = nome.trim().split(" ")
+        if (partes.size == 1) {
+            return partes[0].take(1).uppercase()
+        }
+        return (partes[0].take(1) + partes[partes.size - 1].take(1)).uppercase()
     }
 }
