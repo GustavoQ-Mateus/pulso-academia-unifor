@@ -6,9 +6,13 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
 import br.unifor.pulso.dados.Firebase
+import br.unifor.pulso.dados.diasSeguidos
 import br.unifor.pulso.databinding.ItemBlocoFichaBinding
 import br.unifor.pulso.databinding.TelaFichaAlunoBinding
 import br.unifor.pulso.montartreino.TelaMontarTreino
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class TelaFichaAluno : AppCompatActivity() {
 
@@ -43,6 +47,7 @@ class TelaFichaAluno : AppCompatActivity() {
         }
 
         carregarFicha(id)
+        carregarSessoes(id)
     }
 
     private fun carregarFicha(id: String) {
@@ -51,6 +56,24 @@ class TelaFichaAluno : AppCompatActivity() {
                 preencher(binding.blocoObjetivo, R.string.objetivo_treino, documento.getString("objetivo") ?: "Não informado")
                 preencher(binding.blocoFrequencia, R.string.frequencia_semanal, documento.getString("frequencia") ?: "Não informada")
                 preencher(binding.blocoLesoes, R.string.lesoes, documento.getString("lesoes") ?: "Nenhuma relatada")
+            }
+    }
+
+    private fun carregarSessoes(id: String) {
+        Firebase.banco.collection("usuarios").document(id).collection("historico").get()
+            .addOnSuccessListener { resultado ->
+                val datas = mutableListOf<Long>()
+                for (documento in resultado.documents) {
+                    datas.add(documento.getLong("data") ?: 0)
+                }
+                if (datas.isEmpty()) {
+                    binding.textoUltimaSessao.setText(R.string.sem_sessoes)
+                } else {
+                    val ultima = SimpleDateFormat("dd/MM/yyyy · HH:mm", Locale("pt", "BR")).format(Date(datas.max()))
+                    binding.textoUltimaSessao.text = getString(R.string.ultima_sessao, ultima)
+                }
+                val dias = diasSeguidos(datas)
+                binding.textoDiasSeguidos.text = resources.getQuantityString(R.plurals.dias_seguidos_treinando, dias, dias)
             }
     }
 

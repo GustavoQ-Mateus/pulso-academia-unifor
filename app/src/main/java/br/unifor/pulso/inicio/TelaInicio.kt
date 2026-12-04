@@ -22,13 +22,16 @@ import br.unifor.pulso.execucao.TelaExecucaoTreino
 import br.unifor.pulso.notificacoes.TelaNotificacoes
 import br.unifor.pulso.treinos.FolhaEditarCarga
 import com.google.android.material.snackbar.Snackbar
+import java.util.Calendar
 
 class TelaInicio : AppCompatActivity() {
     private lateinit var binding: TelaInicioBinding
     private val treinos = mutableListOf<Treino>()
     private val abrirTreino = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { resultado ->
         if (resultado.resultCode == Activity.RESULT_OK) {
-            mostrarTreinoIncompleto()
+            val feitos = resultado.data?.getIntExtra("feitos", 0) ?: 0
+            val total = resultado.data?.getIntExtra("total", 0) ?: 0
+            mostrarTreinoIncompleto(feitos, total)
         }
     }
 
@@ -39,7 +42,14 @@ class TelaInicio : AppCompatActivity() {
 
         configurarNavegacao(this, binding.navegacao, R.id.navInicio)
 
-        binding.textoSaudacao.setText(R.string.bom_dia)
+        val hora = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        if (hora < 12) {
+            binding.textoSaudacao.setText(R.string.bom_dia)
+        } else if (hora < 18) {
+            binding.textoSaudacao.setText(R.string.boa_tarde)
+        } else {
+            binding.textoSaudacao.setText(R.string.boa_noite)
+        }
         binding.botaoConversa.setOnClickListener { abrirFolhaConversar(this) }
         binding.botaoFalarProfessor.setOnClickListener { abrirFolhaConversar(this) }
 
@@ -122,7 +132,7 @@ class TelaInicio : AppCompatActivity() {
 
     private fun salvarCarga(exercicio: Exercicio) {
         Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("exercicios").document(exercicio.id)
-            .update("carga", exercicio.carga)
+            .update("carga", exercicio.carga, "cargaAtualizadaEm", exercicio.cargaAtualizadaEm)
         mostrarTreinoDoDia()
     }
 
@@ -142,10 +152,10 @@ class TelaInicio : AppCompatActivity() {
         }
     }
 
-    private fun mostrarTreinoIncompleto() {
+    private fun mostrarTreinoIncompleto(feitos: Int, total: Int) {
         binding.botaoIniciar.setText(R.string.retomar_treino)
 
-        val snackbar = Snackbar.make(binding.root, getString(R.string.treino_salvo_incompleto, 1, treinos[0].exercicios.size), Snackbar.LENGTH_LONG)
+        val snackbar = Snackbar.make(binding.root, getString(R.string.treino_salvo_incompleto, feitos, total), Snackbar.LENGTH_LONG)
         snackbar.setAnchorView(binding.navegacao)
         snackbar.setAction(R.string.desfazer) { abrirTreino.launch(abrirExecucao(treinos[0])) }
         snackbar.show()

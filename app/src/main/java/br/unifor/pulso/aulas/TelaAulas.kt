@@ -13,11 +13,14 @@ import br.unifor.pulso.databinding.ItemChipDiaBinding
 import br.unifor.pulso.databinding.TelaAulasBinding
 import br.unifor.pulso.inscricao.FolhaConfirmarInscricao
 import com.google.android.material.snackbar.Snackbar
+import java.time.LocalDate
 
 class TelaAulas : AppCompatActivity() {
     private lateinit var binding: TelaAulasBinding
     private var temInternet = true
     private val aulas = mutableListOf<Aula>()
+    private val dias = listOf("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom")
+    private var diaEscolhido = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,11 +30,15 @@ class TelaAulas : AppCompatActivity() {
         configurarNavegacao(this, binding.navegacao, R.id.navAulas)
         binding.botaoTentar.setOnClickListener { conferirInternet() }
 
-        val dias = listOf("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom")
+        diaEscolhido = dias[LocalDate.now().dayOfWeek.value - 1]
         for (dia in dias) {
             val chip = ItemChipDiaBinding.inflate(layoutInflater, binding.grupoDias, true).root
             chip.text = dia
-            chip.isChecked = dia == "Qui"
+            chip.isChecked = dia == diaEscolhido
+            chip.setOnClickListener {
+                diaEscolhido = dia
+                mostrarAulas()
+            }
         }
     }
 
@@ -85,6 +92,9 @@ class TelaAulas : AppCompatActivity() {
         binding.listaAulas.removeAllViews()
 
         for (aula in aulas) {
+            if (!aula.data.contains(diaEscolhido)) {
+                continue
+            }
             val cartao = ItemAulaBinding.inflate(layoutInflater, binding.listaAulas, true)
             cartao.textoServico.text = aula.servico
             cartao.textoHorario.text = aula.horario

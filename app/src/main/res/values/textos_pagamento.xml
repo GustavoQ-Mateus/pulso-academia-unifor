@@ -41,4 +41,9 @@
     <string name="data_pagamento">22/09/2026 · 09:15</string>
     <string name="id_transacao">ID da transação</string>
     <string name="numero_transacao">#PX9284710</string>
+    <string name="plano_resumo">Plano %1$s</string>
+    <string name="plano_academia_nome">Plano %1$s · Academia Unifor</string>
+    <string name="cartao_com_valor">Cartão •••• 4821 · %1$s</string>
+    <string name="codigo_expira_em">O código expira em %1$s</string>
+    <string name="codigo_expirado">O código expirou. Volte e gere outro.</string>
 </resources>

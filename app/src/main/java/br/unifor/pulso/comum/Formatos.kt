@@ -6,3 +6,7 @@ fun formatarCarga(kg: Double): String {
     }
     return kg.toString().replace('.', ',')
 }
+
+fun formatarReais(valor: Double): String {
+    return "R$ " + String.format("%.2f", valor).replace('.', ',')
+}

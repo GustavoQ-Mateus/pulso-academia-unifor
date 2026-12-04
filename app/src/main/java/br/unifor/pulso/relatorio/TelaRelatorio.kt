@@ -22,6 +22,7 @@ class TelaRelatorio : AppCompatActivity() {
     private val sessoesPorAluno = mutableListOf<Pair<String, Int>>()
     private var totalDeAlunos = 0
     private var respostas = 0
+    private var alunosAtivosNoMes = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,8 +56,16 @@ class TelaRelatorio : AppCompatActivity() {
                     Firebase.banco.collection("usuarios").document(aluno.first).collection("historico").get()
                         .addOnSuccessListener { historico ->
                             contarSessoes(aluno.second, historico.documents.size)
+                            var treinouNoMes = false
                             for (sessao in historico.documents) {
-                                contarDia(sessao.getLong("data") ?: 0)
+                                val data = sessao.getLong("data") ?: 0
+                                contarDia(data)
+                                if (doMesAtual(data)) {
+                                    treinouNoMes = true
+                                }
+                            }
+                            if (treinouNoMes) {
+                                alunosAtivosNoMes = alunosAtivosNoMes + 1
                             }
                             receberResposta()
                         }
@@ -72,6 +81,13 @@ class TelaRelatorio : AppCompatActivity() {
         }
     }
 
+    private fun doMesAtual(data: Long): Boolean {
+        val agora = Calendar.getInstance()
+        val dia = Calendar.getInstance()
+        dia.timeInMillis = data
+        return dia.get(Calendar.YEAR) == agora.get(Calendar.YEAR) && dia.get(Calendar.MONTH) == agora.get(Calendar.MONTH)
+    }
+
     private fun contarSessoes(nome: String, quantidade: Int) {
         sessoesPorAluno.add(Pair(nome, quantidade))
     }
@@ -84,6 +100,12 @@ class TelaRelatorio : AppCompatActivity() {
     }
 
     private fun mostrarRelatorio() {
+        var adesao = 0
+        if (totalDeAlunos > 0) {
+            adesao = alunosAtivosNoMes * 100 / totalDeAlunos
+        }
+        binding.textoAdesao.text = getString(R.string.porcentagem, adesao)
+
         val densidade = resources.displayMetrics.density
         var maior = 1
         for (quantidade in checkins) {

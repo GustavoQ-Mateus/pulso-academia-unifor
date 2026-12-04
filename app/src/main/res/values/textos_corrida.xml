@@ -13,6 +13,7 @@
     <string name="tempo">Tempo</string>
     <string name="distancia">Distância</string>
     <string name="ritmo_atual">Ritmo atual</string>
+    <string name="sem_permissao_localizacao">Sem a localização não dá para medir a corrida</string>
     <string name="calorias">Calorias</string>
     <string name="finalizar_corrida">Finalizar corrida</string>
     <string name="pausar_corrida">Pausar corrida</string>

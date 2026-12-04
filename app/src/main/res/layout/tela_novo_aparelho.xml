@@ -19,8 +19,8 @@
             android:layout_width="@dimen/toque_minimo"
             android:layout_height="@dimen/toque_minimo"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/fechar"
-            android:src="@drawable/icone_fechar" />
+            android:contentDescription="@string/voltar"
+            android:src="@drawable/icone_seta_esquerda" />
 
         <TextView
             style="@style/Texto.Pulso.Titulo"
@@ -187,6 +187,7 @@
                 android:layout_height="wrap_content">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/campoObservacao"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="top"

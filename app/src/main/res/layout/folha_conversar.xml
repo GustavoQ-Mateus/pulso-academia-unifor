@@ -103,6 +103,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/textoNomeProfessor"
                     style="@style/Texto.Pulso.Corpo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -110,6 +111,7 @@
                     android:text="@string/prof_ronnison" />
 
                 <TextView
+                    android:id="@+id/textoDescricaoProfessor"
                     style="@style/Texto.Pulso.Legenda"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

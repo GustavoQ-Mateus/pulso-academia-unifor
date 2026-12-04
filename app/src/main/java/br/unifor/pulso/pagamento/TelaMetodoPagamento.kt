@@ -4,6 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
+import br.unifor.pulso.comum.formatarReais
+import br.unifor.pulso.dados.carregarPlano
 import br.unifor.pulso.databinding.ItemFormaPagamentoBinding
 import br.unifor.pulso.databinding.TelaMetodoPagamentoBinding
 
@@ -27,6 +29,11 @@ class TelaMetodoPagamento : AppCompatActivity() {
         binding.opcaoBoleto.root.setOnClickListener { escolher("boleto") }
         binding.opcaoCartao.root.setOnClickListener { escolher("cartao") }
         escolher("pix")
+
+        carregarPlano { nome, valor ->
+            binding.textoNomePlano.text = getString(R.string.plano_resumo, nome)
+            binding.textoValor.text = formatarReais(valor)
+        }
 
         binding.botaoContinuar.setOnClickListener {
             if (escolhida == "pix") {
