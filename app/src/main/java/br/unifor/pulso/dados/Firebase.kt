@@ -4,6 +4,9 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
 enum class ResultadoConta {
     OK,
@@ -19,7 +22,6 @@ object Firebase {
 
     val banco: FirebaseFirestore get() = FirebaseFirestore.getInstance()
 
-    // O id do usuario e o proprio e-mail (minusculo), que e o id do documento em "usuarios".
     var idUsuario = ""
         private set
     var ehProfessor = false
@@ -29,8 +31,6 @@ object Firebase {
         preferencias = contexto.getSharedPreferences("sessao", Context.MODE_PRIVATE)
         idUsuario = preferencias.getString("idUsuario", "") ?: ""
         ehProfessor = preferencias.getBoolean("professor", false)
-        val nome = preferencias.getString("nome", "") ?: ""
-        if (nome.isNotEmpty()) DadosMockados.nome = nome
     }
 
     val logado: Boolean get() = idUsuario.isNotEmpty()
@@ -41,7 +41,6 @@ object Firebase {
         idUsuario = documento.id
         ehProfessor = documento.getBoolean("professor") ?: false
         val nome = documento.getString("nome") ?: ""
-        if (nome.isNotEmpty()) DadosMockados.nome = nome
         preferencias.edit()
             .putString("idUsuario", idUsuario)
             .putBoolean("professor", ehProfessor)
@@ -134,5 +133,31 @@ fun lerExercicio(documento: DocumentSnapshot): Exercicio {
         series = (documento.getLong("series") ?: 0).toInt(),
         repeticoes = (documento.getLong("repeticoes") ?: 0).toInt(),
         equipamentos = documento.getString("equipamentos") ?: "",
+        descanso = (documento.getLong("descanso") ?: 0).toInt(),
+        cargaAtualizadaEm = documento.getLong("cargaAtualizadaEm") ?: 0,
     )
+}
+
+fun diasSeguidos(datas: List<Long>): Int {
+    val dias = mutableListOf<LocalDate>()
+    for (data in datas) {
+        dias.add(Instant.ofEpochMilli(data).atZone(ZoneId.systemDefault()).toLocalDate())
+    }
+    var dia = LocalDate.now()
+    if (!dias.contains(dia)) {
+        dia = dia.minusDays(1)
+    }
+    var total = 0
+    while (dias.contains(dia)) {
+        total = total + 1
+        dia = dia.minusDays(1)
+    }
+    return total
+}
+
+fun carregarPlano(aoCarregar: (String, Double) -> Unit) {
+    Firebase.banco.collection("usuarios").document(Firebase.idUsuario).get()
+        .addOnSuccessListener { documento ->
+            aoCarregar(documento.getString("plano") ?: "", documento.getDouble("valorDoPlano") ?: 0.0)
+        }
 }

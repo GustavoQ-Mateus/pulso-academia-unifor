@@ -7,7 +7,11 @@
     <string name="frequencia_valor">4x por semana</string>
     <string name="lesoes">LESÕES / RESTRIÇÕES</string>
     <string name="lesoes_valor">Nenhuma relatada</string>
-    <string name="ultima_sessao">Última sessão: Hoje · 07:20</string>
-    <string name="dias_seguidos_treinando">5 dias seguidos treinando</string>
+    <string name="ultima_sessao">Última sessão: %1$s</string>
+    <string name="sem_sessoes">Nenhuma sessão registrada</string>
+    <plurals name="dias_seguidos_treinando">
+        <item quantity="one">%d dia seguido treinando</item>
+        <item quantity="other">%d dias seguidos treinando</item>
+    </plurals>
     <string name="botao_montar_treino">Montar Treino</string>
 </resources>

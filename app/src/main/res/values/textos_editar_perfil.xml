@@ -11,4 +11,6 @@
     <string name="salvar_alteracoes">Salvar alterações</string>
     <string name="erro_nome_sobrenome">Informe nome e sobrenome</string>
     <string name="erro_peso">Entre 30 e 300 kg</string>
+    <string name="erro_altura">Entre 1,00 e 2,50 m</string>
+    <string name="erro_nascimento">Use o formato dd/mm/aaaa</string>
 </resources>

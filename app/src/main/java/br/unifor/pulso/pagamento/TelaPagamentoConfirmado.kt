@@ -5,7 +5,9 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
+import br.unifor.pulso.comum.formatarReais
 import br.unifor.pulso.dados.Firebase
+import br.unifor.pulso.dados.carregarPlano
 import br.unifor.pulso.databinding.ItemLinhaReciboBinding
 import br.unifor.pulso.databinding.TelaPagamentoConfirmadoBinding
 import br.unifor.pulso.inicio.TelaInicio
@@ -31,8 +33,8 @@ class TelaPagamentoConfirmado : AppCompatActivity() {
         val dataDaRenovacao = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(renovacao.time)
 
         binding.linhaPlano.divisor.visibility = View.GONE
-        preencher(binding.linhaPlano, R.string.plano, getString(R.string.mensal))
-        preencher(binding.linhaValor, R.string.valor, getString(R.string.valor_plano))
+        preencher(binding.linhaPlano, R.string.plano, "")
+        preencher(binding.linhaValor, R.string.valor, "")
         preencher(binding.linhaMetodo, R.string.metodo, metodo)
         preencher(binding.linhaData, R.string.data, data)
         preencher(binding.linhaTransacao, R.string.id_transacao, "...")
@@ -43,14 +45,18 @@ class TelaPagamentoConfirmado : AppCompatActivity() {
             startActivity(intent)
         }
 
-        salvarPagamento(metodo, data, dataDaRenovacao)
+        carregarPlano { nome, valor ->
+            binding.linhaPlano.textoValor.text = nome
+            binding.linhaValor.textoValor.text = formatarReais(valor)
+            salvarPagamento(nome, formatarReais(valor), metodo, data, dataDaRenovacao)
+        }
     }
 
-    private fun salvarPagamento(metodo: String, data: String, dataDaRenovacao: String) {
+    private fun salvarPagamento(plano: String, valor: String, metodo: String, data: String, dataDaRenovacao: String) {
         val usuario = Firebase.banco.collection("usuarios").document(Firebase.idUsuario)
         val pagamento = hashMapOf(
-            "plano" to getString(R.string.mensal),
-            "valor" to getString(R.string.valor_plano),
+            "plano" to plano,
+            "valor" to valor,
             "metodo" to metodo,
             "data" to data,
         )

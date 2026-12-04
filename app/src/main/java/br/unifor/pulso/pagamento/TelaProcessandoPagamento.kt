@@ -7,6 +7,8 @@ import android.os.Looper
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
+import br.unifor.pulso.comum.formatarReais
+import br.unifor.pulso.dados.carregarPlano
 import br.unifor.pulso.databinding.TelaProcessandoPagamentoBinding
 
 class TelaProcessandoPagamento : AppCompatActivity() {
@@ -23,7 +25,10 @@ class TelaProcessandoPagamento : AppCompatActivity() {
         binding.linhaMetodo.textoRotulo.setText(R.string.metodo)
         binding.linhaMetodo.textoValor.setText(R.string.cartao_final)
         binding.linhaValor.textoRotulo.setText(R.string.valor)
-        binding.linhaValor.textoValor.setText(R.string.valor_plano)
+        carregarPlano { _, valor ->
+            binding.linhaValor.textoValor.text = formatarReais(valor)
+            binding.textoCartaoValor.text = getString(R.string.cartao_com_valor, formatarReais(valor))
+        }
         binding.linhaMotivo.textoRotulo.setText(R.string.motivo)
         binding.linhaMotivo.textoValor.setText(R.string.saldo_insuficiente)
         binding.linhaMotivo.textoValor.setTextColor(getColor(R.color.erro))

@@ -1,7 +1,8 @@
 <resources>
     <string name="titulo_relatorio">Relatório de Frequência</string>
     <string name="adesao_geral">ADESÃO GERAL ESTE MÊS</string>
-    <string name="adesao_valor">78%</string>
+    <string name="adesao_valor">-</string>
+    <string name="porcentagem">%1$d%%</string>
     <string name="checkins_por_dia">Check-ins por dia da semana</string>
     <string name="alunos_mais_frequentes">Alunos mais frequentes</string>
     <string name="sessoes">%1$d sessões</string>

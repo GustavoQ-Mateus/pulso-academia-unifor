@@ -29,6 +29,12 @@ class TelaEditarPerfil : AppCompatActivity() {
                 binding.campoNome.setText(nome)
                 binding.textoIniciais.text = iniciais(nome)
                 binding.textoEmail.text = documento.getString("email") ?: ""
+                binding.campoEmail.setText(documento.getString("email") ?: "")
+                val altura = documento.getDouble("altura") ?: 0.0
+                if (altura > 0) {
+                    binding.campoAltura.setText(String.format("%.2f", altura).replace('.', ','))
+                }
+                binding.campoNascimento.setText(documento.getString("nascimento") ?: "")
 
                 val peso = documento.getDouble("peso") ?: 0.0
                 if (peso > 0) {
@@ -40,6 +46,8 @@ class TelaEditarPerfil : AppCompatActivity() {
     private fun salvar() {
         val nome = binding.campoNome.text.toString().trim()
         val peso = binding.campoPeso.text.toString().replace(',', '.').toDoubleOrNull() ?: 0.0
+        val altura = binding.campoAltura.text.toString().replace(',', '.').toDoubleOrNull() ?: 0.0
+        val nascimento = binding.campoNascimento.text.toString().trim()
         var tudoCerto = true
 
         binding.layoutNome.error = null
@@ -54,6 +62,16 @@ class TelaEditarPerfil : AppCompatActivity() {
             tudoCerto = false
         }
 
+        binding.campoAltura.error = null
+        if (altura < 1 || altura > 2.5) {
+            binding.campoAltura.error = getString(R.string.erro_altura)
+            tudoCerto = false
+        }
+        binding.campoNascimento.error = null
+        if (nascimento.isNotEmpty() && !Regex("""\d{2}/\d{2}/\d{4}""").matches(nascimento)) {
+            binding.campoNascimento.error = getString(R.string.erro_nascimento)
+            tudoCerto = false
+        }
         if (!tudoCerto) {
             return
         }
@@ -61,7 +79,7 @@ class TelaEditarPerfil : AppCompatActivity() {
         binding.botaoSalvar.isEnabled = false
 
         val referencia = Firebase.banco.collection("usuarios").document(Firebase.idUsuario)
-        referencia.update("nome", nome, "peso", peso)
+        referencia.update("nome", nome, "peso", peso, "altura", altura, "nascimento", nascimento)
             .addOnSuccessListener { finish() }
             .addOnFailureListener { binding.botaoSalvar.isEnabled = true }
     }

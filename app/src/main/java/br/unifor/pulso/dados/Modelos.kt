@@ -18,6 +18,8 @@ data class Exercicio(
     var series: Int = 0,
     var repeticoes: Int = 0,
     var equipamentos: String = "",
+    var descanso: Int = 0,
+    var cargaAtualizadaEm: Long = 0,
 )
 
 data class Treino(
