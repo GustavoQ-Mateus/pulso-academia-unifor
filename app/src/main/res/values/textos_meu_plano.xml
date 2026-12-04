@@ -9,4 +9,7 @@
     <string name="incluso_avaliacao">Avaliação física</string>
     <string name="incluso_aulas">Circuito Funcional, Lutas e Pilates</string>
     <string name="renovar_plano">Renovar plano</string>
+    <string name="plano_titulo">PLANO %1$s</string>
+    <string name="valor_mensal">%1$s /mês</string>
+    <string name="sem_plano">Sem plano ativo</string>
 </resources>

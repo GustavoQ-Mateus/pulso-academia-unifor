@@ -42,12 +42,14 @@
             android:padding="@dimen/espaco_24">
 
             <TextView
+                android:id="@+id/textoValor"
                 style="@style/Texto.Pulso.Destaque"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/valor_plano" />
 
             <TextView
+                android:id="@+id/textoNomePlano"
                 style="@style/Texto.Pulso.Corpo.Secundario"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -64,6 +66,7 @@
                 android:src="@drawable/qr_code_pix" />
 
             <TextView
+                android:id="@+id/textoExpira"
                 style="@style/Texto.Pulso.Corpo.Secundario"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
