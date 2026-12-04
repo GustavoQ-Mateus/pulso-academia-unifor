@@ -1,5 +1,6 @@
 package br.unifor.pulso.treinos
 
+import android.text.format.DateUtils
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
@@ -21,7 +22,12 @@ class FolhaEditarCarga(
         dialogo.setContentView(folha.root)
 
         folha.textoDetalhe.text = tela.getString(R.string.detalhe_exercicio_carga, exercicio.nome, exercicio.grupo, exercicio.series, exercicio.repeticoes)
-        folha.textoUltimaCarga.text = tela.getString(R.string.ultima_carga, formatarCarga(exercicio.carga), "há 3 dias")
+        if (exercicio.cargaAtualizadaEm > 0) {
+            val quando = DateUtils.getRelativeTimeSpanString(exercicio.cargaAtualizadaEm).toString()
+            folha.textoUltimaCarga.text = tela.getString(R.string.ultima_carga, formatarCarga(exercicio.carga), quando.lowercase())
+        } else {
+            folha.textoUltimaCarga.text = tela.getString(R.string.ultima_carga_sem_data, formatarCarga(exercicio.carga))
+        }
         folha.campoCarga.setText(formatarCarga(carga))
 
         folha.botaoMenos.setOnClickListener { 
@@ -63,6 +69,7 @@ class FolhaEditarCarga(
             return
         }
         exercicio.carga = carga
+        exercicio.cargaAtualizadaEm = System.currentTimeMillis()
         dialogo.dismiss()
         aoSalvar()
 

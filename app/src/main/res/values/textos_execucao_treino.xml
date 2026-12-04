@@ -3,6 +3,7 @@
     <string name="descanso">DESCANSO</string>
     <string name="serie_numero">Série %1$d</string>
     <string name="carga_repeticoes">%1$skg × %2$d repetições</string>
+    <string name="concluir_serie">Concluir série</string>
     <string name="pular_descanso">Pular descanso</string>
     <string name="encerrar_treino">Encerrar treino</string>
 

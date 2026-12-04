@@ -85,7 +85,7 @@ class TelaTreinos : AppCompatActivity() {
 
     private fun cargaSalva(exercicio: Exercicio) {
         Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("exercicios").document(exercicio.id)
-            .update("carga", exercicio.carga)
+            .update("carga", exercicio.carga, "cargaAtualizadaEm", exercicio.cargaAtualizadaEm)
 
         editado = exercicio
         montarLista()

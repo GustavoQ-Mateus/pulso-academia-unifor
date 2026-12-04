@@ -1,5 +1,7 @@
 <resources>
     <string name="bom_dia">Bom dia,</string>
+    <string name="boa_tarde">Boa tarde,</string>
+    <string name="boa_noite">Boa noite,</string>
     <string name="notificacoes">Notificações</string>
     <string name="treino_do_dia">TREINO DO DIA</string>
     <string name="exercicio_carga_series">%1$s - %2$skg × %3$dx</string>
@@ -19,6 +21,8 @@
     <string name="conversar_com">Conversar com</string>
     <string name="gym_bot">Gym Bot (IA)</string>
     <string name="gym_bot_descricao">Respostas na hora sobre treinos, aulas e o app</string>
-    <string name="prof_ronnison">Prof. Ronnison</string>
-    <string name="prof_ronnison_descricao">Seu professor de musculação · responde em até 24h</string>
+    <string name="prof_ronnison">Professor</string>
+    <string name="prof_ronnison_descricao">Seu professor · responde em até 24h</string>
+    <string name="professor_nome_formato">Prof. %1$s</string>
+    <string name="professor_descricao_formato">%1$s · responde em até 24h</string>
 </resources>
