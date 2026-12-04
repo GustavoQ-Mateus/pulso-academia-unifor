@@ -12,6 +12,7 @@
     <string name="mais_2_5_kg">+2,5 kg</string>
     <string name="mais_5_kg">+5 kg</string>
     <string name="erro_carga_invalida">Informe uma carga entre 0 e 500 kg</string>
+    <string name="ultima_carga_sem_data">Carga atual: %1$s kg</string>
     <string name="ultima_carga">Última carga: %1$s kg · %2$s</string>
     <string name="salvar_carga">Salvar carga</string>
     <string name="carga_atualizada">Carga atualizada: %1$s %2$s kg</string>
