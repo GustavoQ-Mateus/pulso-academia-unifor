@@ -5,10 +5,10 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import br.unifor.pulso.R
-import br.unifor.pulso.dados.Aula
-import br.unifor.pulso.dados.DadosMockados
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.ItemChipDiaBinding
 import br.unifor.pulso.databinding.TelaNovaAulaBinding
+import com.google.android.material.chip.Chip
 
 class TelaNovaAula : AppCompatActivity() {
 
@@ -90,7 +90,24 @@ class TelaNovaAula : AppCompatActivity() {
         val instrutor = binding.campoInstrutor.text.toString()
         val sala = binding.campoSala.text.toString()
 
-        DadosMockados.aulas.add(Aula(servico = turma, horario = horario, instrutor = instrutor, vagas = vagas, totalDeVagas = vagas, data = "Quinta-feira, 24 de setembro", sala = sala))
-        finish()
+        val dias = mutableListOf<String>()
+        for (id in binding.grupoDias.checkedChipIds) {
+            dias.add(findViewById<Chip>(id).text.toString())
+        }
+
+        val aula = hashMapOf(
+            "servico" to turma,
+            "horario" to horario,
+            "instrutor" to instrutor,
+            "data" to dias.joinToString(", "),
+            "sala" to sala,
+            "totalDeVagas" to vagas,
+            "inscritos" to listOf<String>(),
+        )
+
+        binding.botaoSalvar.isEnabled = false
+        Firebase.banco.collection("aulas").add(aula)
+            .addOnSuccessListener { finish() }
+            .addOnFailureListener { binding.botaoSalvar.isEnabled = true }
     }
 }

@@ -1,11 +1,14 @@
 package br.unifor.pulso.detalhetreino
 
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import android.widget.SeekBar
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
+import br.unifor.pulso.comum.mostrarToast
 import br.unifor.pulso.dados.Exercicio
 import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.dados.lerExercicio
@@ -16,6 +19,8 @@ import br.unifor.pulso.databinding.TelaDetalheTreinoBinding
 class TelaDetalheTreino : AppCompatActivity() {
     private lateinit var binding: TelaDetalheTreinoBinding
     private val exercicios = mutableListOf<Exercicio>()
+    private val videos = mutableMapOf<String, String>()
+    private val relogio = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +40,7 @@ class TelaDetalheTreino : AppCompatActivity() {
                 for (documento in resultado.documents) {
                     if (documento.getString("treino") == grupo) {
                         exercicios.add(lerExercicio(documento))
+                        videos[documento.id] = documento.getString("video") ?: ""
                     }
                 }
                 mostrarExercicios()
@@ -54,30 +60,79 @@ class TelaDetalheTreino : AppCompatActivity() {
                 item.botaoDemonstracao.visibility = View.GONE
                 item.player.visibility = View.VISIBLE
             }
-            item.botaoReproduzir.setOnClickListener { mostrarVideo(item) }
+            item.botaoReproduzir.setOnClickListener { mostrarVideo(item, videos[exercicio.id] ?: "") }
         }
     }
 
-    private fun mostrarVideo(item: ItemExercicioDetalheBinding) {
+    private fun mostrarVideo(item: ItemExercicioDetalheBinding, endereco: String) {
+        if (endereco.isBlank()) {
+            mostrarToast(binding.root, "Este exercício ainda não tem vídeo", null, R.drawable.icone_alerta, R.color.erro)
+            return
+        }
+
         item.botaoReproduzir.visibility = View.GONE
         item.carregando.visibility = View.VISIBLE
-        Handler(Looper.getMainLooper()).postDelayed({
+        item.video.setVideoURI(Uri.parse(endereco))
+
+        item.video.setOnPreparedListener {
             item.carregando.visibility = View.GONE
             item.controles.visibility = View.VISIBLE
-            item.barraProgresso.progress = 35
-            item.textoTempo.text = getString(R.string.tempo_video, "0:16", "0:45")
+            item.barraProgresso.max = item.video.duration
+            item.video.start()
+            atualizarTempo(item)
+        }
 
-        },1500)
+        item.video.setOnErrorListener { _, _, _ ->
+            item.carregando.visibility = View.GONE
+            item.botaoReproduzir.visibility = View.VISIBLE
+            mostrarToast(binding.root, "Não foi possível carregar o vídeo", null, R.drawable.icone_alerta, R.color.erro)
+            true
+        }
 
-        var pausado = false
+        item.video.setOnCompletionListener {
+            item.botaoPausar.setImageResource(R.drawable.icone_reproduzir)
+        }
+
         item.botaoPausar.setOnClickListener {
-            pausado = !pausado
-            if (pausado) {
+            if (item.video.isPlaying) {
+                item.video.pause()
                 item.botaoPausar.setImageResource(R.drawable.icone_reproduzir)
             } else {
+                item.video.start()
                 item.botaoPausar.setImageResource(R.drawable.icone_pausar)
+                atualizarTempo(item)
             }
+        }
+
+        item.barraProgresso.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(barra: SeekBar, posicao: Int, doUsuario: Boolean) {
+                if (doUsuario) {
+                    item.video.seekTo(posicao)
+                }
+            }
+
+            override fun onStartTrackingTouch(barra: SeekBar) {}
+
+            override fun onStopTrackingTouch(barra: SeekBar) {}
+        })
+    }
+
+    private fun atualizarTempo(item: ItemExercicioDetalheBinding) {
+        item.barraProgresso.progress = item.video.currentPosition
+        item.textoTempo.text = getString(R.string.tempo_video, minutos(item.video.currentPosition), minutos(item.video.duration))
+
+        if (item.video.isPlaying) {
+            relogio.postDelayed({ atualizarTempo(item) }, 500)
         }
     }
 
+    private fun minutos(milissegundos: Int): String {
+        val segundos = milissegundos / 1000
+        return String.format("%d:%02d", segundos / 60, segundos % 60)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        relogio.removeCallbacksAndMessages(null)
+    }
 }
