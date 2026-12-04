@@ -123,18 +123,18 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/textoUltimaSessao"
                         style="@style/Texto.Pulso.Corpo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/jakarta_semibold"
-                        android:text="@string/ultima_sessao" />
+                        android:fontFamily="@font/jakarta_semibold" />
 
                     <TextView
+                        android:id="@+id/textoDiasSeguidos"
                         style="@style/Texto.Pulso.Legenda"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/jakarta_regular"
-                        android:text="@string/dias_seguidos_treinando"
                         android:textSize="13sp" />
                 </LinearLayout>
 

@@ -57,6 +57,7 @@
                     android:textColor="@color/azul_claro" />
 
                 <TextView
+                    android:id="@+id/textoAdesao"
                     style="@style/Texto.Pulso.Destaque"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
