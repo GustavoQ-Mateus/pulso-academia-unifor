@@ -9,7 +9,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.TelaChatProfessorBinding
+
+data class Mensagem(val texto: String, val doAluno: Boolean, val data: Long)
 
 class TelaChatProfessor : AppCompatActivity() {
 
@@ -24,11 +27,49 @@ class TelaChatProfessor : AppCompatActivity() {
         binding.botaoTentar.setOnClickListener { conferirInternet() }
         binding.botaoEnviar.setOnClickListener { enviar() }
 
-        mensagemDoProfessor("Oi Carla! Vi que você concluiu o treino de perna hoje, mandou bem 💪")
-        minhaMensagem("Professor, posso aumentar a carga do agachamento na próxima semana?")
-        mensagemDoProfessor("Pode sim! Vamos pra 45kg. Qualquer desconforto, me avisa por aqui.")
-
         conferirInternet()
+        carregarProfessor()
+        carregarMensagens()
+    }
+
+    private fun carregarProfessor() {
+        Firebase.banco.collection("usuarios").get()
+            .addOnSuccessListener { resultado ->
+                for (documento in resultado.documents) {
+                    val professor = documento.getBoolean("professor") ?: false
+                    if (professor) {
+                        val nome = documento.getString("nome") ?: ""
+                        binding.textoNomeProfessor.text = "Prof. " + nome
+                        binding.textoIniciaisProfessor.text = iniciais(nome)
+                        return@addOnSuccessListener
+                    }
+                }
+            }
+    }
+
+    private fun carregarMensagens() {
+        Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("mensagens").get()
+            .addOnSuccessListener { resultado ->
+                val mensagens = mutableListOf<Mensagem>()
+                for (documento in resultado.documents) {
+                    val mensagem = Mensagem(
+                        documento.getString("texto") ?: "",
+                        documento.getBoolean("doAluno") ?: true,
+                        documento.getLong("data") ?: 0,
+                    )
+                    mensagens.add(mensagem)
+                }
+                mensagens.sortBy { it.data }
+
+                binding.listaMensagens.removeAllViews()
+                for (mensagem in mensagens) {
+                    if (mensagem.doAluno) {
+                        minhaMensagem(mensagem.texto)
+                    } else {
+                        mensagemDoProfessor(mensagem.texto)
+                    }
+                }
+            }
     }
 
     private fun temInternet(): Boolean {
@@ -53,11 +94,24 @@ class TelaChatProfessor : AppCompatActivity() {
 
         val balao = minhaMensagem(texto)
         if (!temInternet()) {
-            mostrarNaoEnviada(balao)
+            mostrarNaoEnviada(balao, texto)
+            return
         }
+        salvarMensagem(balao, texto)
     }
 
-    private fun mostrarNaoEnviada(balao: TextView) {
+    private fun salvarMensagem(balao: TextView, texto: String) {
+        val mensagem = hashMapOf(
+            "texto" to texto,
+            "doAluno" to true,
+            "data" to System.currentTimeMillis(),
+        )
+
+        Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("mensagens").add(mensagem)
+            .addOnFailureListener { mostrarNaoEnviada(balao, texto) }
+    }
+
+    private fun mostrarNaoEnviada(balao: TextView, texto: String) {
         balao.alpha = 0.5f
 
         val aviso = layoutInflater.inflate(R.layout.item_mensagem, binding.listaMensagens, false) as TextView
@@ -77,6 +131,7 @@ class TelaChatProfessor : AppCompatActivity() {
                 balao.alpha = 1f
                 binding.listaMensagens.removeView(aviso)
                 binding.bannerSemConexao.visibility = View.GONE
+                salvarMensagem(balao, texto)
             }
         }
         conferirInternet()
@@ -101,5 +156,13 @@ class TelaChatProfessor : AppCompatActivity() {
         binding.listaMensagens.addView(balao)
         binding.rolagem.post { binding.rolagem.fullScroll(View.FOCUS_DOWN) }
         return balao
+    }
+
+    private fun iniciais(nome: String): String {
+        val partes = nome.trim().split(" ")
+        if (partes.size == 1) {
+            return partes[0].take(1).uppercase()
+        }
+        return (partes[0].take(1) + partes[partes.size - 1].take(1)).uppercase()
     }
 }
