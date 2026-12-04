@@ -8,6 +8,7 @@ import br.unifor.pulso.R
 import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.ItemChipDiaBinding
 import br.unifor.pulso.databinding.TelaNovoExercicioBinding
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 
 class TelaNovoExercicio : AppCompatActivity() {
@@ -91,10 +92,14 @@ class TelaNovoExercicio : AppCompatActivity() {
             grupos.add(findViewById<Chip>(id).text.toString())
         }
 
+        val dificuldade = findViewById<MaterialButton>(binding.grupoDificuldade.checkedButtonId).text.toString()
         val exercicio = hashMapOf(
             "nome" to binding.campoNome.text.toString().trim(),
+            "dificuldade" to dificuldade,
             "grupo" to grupos.joinToString(", "),
             "aparelho" to binding.campoAparelho.text.toString(),
+            "instrucoes" to binding.campoInstrucoes.text.toString().trim(),
+            "video" to binding.campoVideo.text.toString().trim(),
         )
 
         binding.botaoSalvar.isEnabled = false

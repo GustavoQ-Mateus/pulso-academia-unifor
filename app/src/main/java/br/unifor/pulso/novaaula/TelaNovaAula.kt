@@ -22,8 +22,8 @@ class TelaNovaAula : AppCompatActivity() {
 
         binding.botaoFechar.setOnClickListener { finish() }
 
-        binding.campoInstrutor.setSimpleItems(arrayOf("Ronnison", "Thiago Narak", "Nascimento"))
-        binding.campoSala.setSimpleItems(arrayOf("Sala 2 · Complexo Esportivo", "Studio de Pilates", "Tatame de Lutas"))
+        carregarInstrutores()
+        carregarSalas()
 
         for (dia in listOf("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom")) {
             val chip = ItemChipDiaBinding.inflate(layoutInflater, binding.grupoDias, true).root
@@ -42,6 +42,30 @@ class TelaNovaAula : AppCompatActivity() {
         binding.campoSala.doAfterTextChanged { conferirFormulario() }
 
         binding.botaoSalvar.setOnClickListener { salvar() }
+    }
+
+    private fun carregarInstrutores() {
+        Firebase.banco.collection("usuarios").get()
+            .addOnSuccessListener { resultado ->
+                val nomes = mutableListOf<String>()
+                for (documento in resultado.documents) {
+                    if (documento.getBoolean("professor") == true) {
+                        nomes.add(documento.getString("nome") ?: "")
+                    }
+                }
+                binding.campoInstrutor.setSimpleItems(nomes.toTypedArray())
+            }
+    }
+
+    private fun carregarSalas() {
+        Firebase.banco.collection("salas").get()
+            .addOnSuccessListener { resultado ->
+                val nomes = mutableListOf<String>()
+                for (documento in resultado.documents) {
+                    nomes.add(documento.getString("nome") ?: "")
+                }
+                binding.campoSala.setSimpleItems(nomes.toTypedArray())
+            }
     }
 
     private fun mudarVagas(quantidade: Int) {
