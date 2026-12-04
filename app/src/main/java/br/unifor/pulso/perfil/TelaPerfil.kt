@@ -13,7 +13,7 @@ import br.unifor.pulso.databinding.ItemObjetivoBinding
 import br.unifor.pulso.databinding.TelaPerfilBinding
 import br.unifor.pulso.editarperfil.TelaEditarPerfil
 
-data class Objetivo(val nome: String, val faixa: String, val progresso: Int)
+data class Objetivo(val nome: String, val faixa: String, val progresso: Int, val prazo: String = "")
 
 class TelaPerfil : AppCompatActivity() {
 
@@ -96,6 +96,7 @@ class TelaPerfil : AppCompatActivity() {
             "nome" to objetivo.nome,
             "faixa" to objetivo.faixa,
             "progresso" to objetivo.progresso,
+            "prazo" to objetivo.prazo,
         )
 
         Firebase.banco.collection("usuarios").document(Firebase.idUsuario).collection("objetivos").add(dados)

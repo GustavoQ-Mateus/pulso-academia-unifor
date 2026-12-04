@@ -62,7 +62,7 @@ class FolhaNovoObjetivo(
         val meta = folha.campoMeta.text.toString()
         val faixa = tela.getString(R.string.faixa_objetivo, atual, meta, unidade)
 
-        aoAdicionar(Objetivo(folha.campoNome.text.toString(), faixa, 10))
+        aoAdicionar(Objetivo(folha.campoNome.text.toString(), faixa, 0, folha.campoPrazo.text.toString().trim()))
         dialogo.dismiss()
     }
 }
