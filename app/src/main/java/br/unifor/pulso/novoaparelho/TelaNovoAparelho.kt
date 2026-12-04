@@ -4,8 +4,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import br.unifor.pulso.R
-import br.unifor.pulso.dados.Aparelho
-import br.unifor.pulso.dados.DadosMockados
+import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.TelaNovoAparelhoBinding
 
 class TelaNovoAparelho : AppCompatActivity() {
@@ -53,14 +52,38 @@ class TelaNovoAparelho : AppCompatActivity() {
             return
         }
 
-        if (DadosMockados.aparelhos.any { it.patrimonio == patrimonio }) {
-            binding.layoutPatrimonio.error = getString(R.string.erro_patrimonio_repetido)
-            return
+        binding.botaoAdicionar.isEnabled = false
+
+        Firebase.banco.collection("aparelhos").get()
+            .addOnSuccessListener { resultado ->
+                for (documento in resultado.documents) {
+                    if (documento.getString("patrimonio") == patrimonio) {
+                        binding.layoutPatrimonio.error = getString(R.string.erro_patrimonio_repetido)
+                        binding.botaoAdicionar.isEnabled = true
+                        return@addOnSuccessListener
+                    }
+                }
+                salvar(nome, patrimonio)
+            }
+            .addOnFailureListener { binding.botaoAdicionar.isEnabled = true }
+    }
+
+    private fun salvar(nome: String, patrimonio: String) {
+        var tipo = "Musculação"
+        if (binding.grupoTipo.checkedButtonId == R.id.botaoCardio) {
+            tipo = "Cardio"
         }
 
-        val tipo = if (binding.grupoTipo.checkedButtonId == R.id.botaoCardio) "Cardio" else "Musculação"
-        val operacional = binding.grupoStatus.checkedButtonId == R.id.botaoOperacional
-        DadosMockados.aparelhos.add(Aparelho(nome = nome, tipo = tipo, patrimonio = patrimonio, operacional = operacional))
-        finish()
+        val aparelho = hashMapOf(
+            "nome" to nome,
+            "tipo" to tipo,
+            "patrimonio" to patrimonio,
+            "setor" to binding.campoSetor.text.toString(),
+            "operacional" to (binding.grupoStatus.checkedButtonId == R.id.botaoOperacional),
+        )
+
+        Firebase.banco.collection("aparelhos").add(aparelho)
+            .addOnSuccessListener { finish() }
+            .addOnFailureListener { binding.botaoAdicionar.isEnabled = true }
     }
 }
