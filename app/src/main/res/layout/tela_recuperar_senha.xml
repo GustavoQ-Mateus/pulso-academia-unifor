@@ -134,6 +134,7 @@
                 android:text="@string/voltar_para_login" />
 
             <TextView
+                android:id="@+id/textoReenviar"
                 style="@style/Texto.Pulso.Corpo.Secundario"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
