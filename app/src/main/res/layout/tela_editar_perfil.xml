@@ -19,8 +19,8 @@
             android:layout_width="@dimen/toque_minimo"
             android:layout_height="@dimen/toque_minimo"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/fechar"
-            android:src="@drawable/icone_fechar" />
+            android:contentDescription="@string/voltar"
+            android:src="@drawable/icone_seta_esquerda" />
 
         <TextView
             style="@style/Texto.Pulso.Titulo"
@@ -99,9 +99,9 @@
                 app:helperText="@string/ajuda_email_institucional">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/campoEmail"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/email_institucional" />
+                    android:layout_height="wrap_content" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <LinearLayout
@@ -133,8 +133,7 @@
                             android:id="@+id/campoPeso"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="numberDecimal"
-                            android:text="62" />
+                            android:inputType="numberDecimal" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
 
@@ -157,10 +156,10 @@
                         android:layout_height="wrap_content">
 
                         <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/campoAltura"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="numberDecimal"
-                            android:text="1,65" />
+                            android:inputType="numberDecimal" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </LinearLayout>
@@ -178,10 +177,10 @@
                 android:layout_height="wrap_content">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/campoNascimento"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="date"
-                    android:text="14/03/2004" />
+                    android:inputType="date" />
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
     </ScrollView>
