@@ -32,7 +32,7 @@ class TelaGymBot : AppCompatActivity() {
         "Use só os dados do aluno que vêm junto com cada pergunta e não invente aulas nem exercícios. " +
         "Não dê orientação médica: para dor ou lesão, diga para falar com o professor."
 
-    private val endereco = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+    private val modelos = listOf("gemini-flash-lite-latest", "gemini-3.8-flash")
 
     private val conversa = JSONArray()
     private var dadosDoAluno = ""
@@ -92,9 +92,12 @@ class TelaGymBot : AppCompatActivity() {
 
         lifecycleScope.launch {
             var resposta = "Não consegui responder agora. Tente de novo em instantes."
-            try {
-                resposta = withContext(Dispatchers.IO) { perguntarAoGemini(pergunta) }
-            } catch (erro: Exception) {
+            for (modelo in modelos) {
+                try {
+                    resposta = withContext(Dispatchers.IO) { perguntarAoGemini(pergunta, modelo) }
+                    break
+                } catch (erro: Exception) {
+                }
             }
 
             binding.listaMensagens.removeView(pontinhos)
@@ -105,15 +108,18 @@ class TelaGymBot : AppCompatActivity() {
         }
     }
 
-    private fun perguntarAoGemini(pergunta: String): String {
+    private fun perguntarAoGemini(pergunta: String, modelo: String): String {
         conversa.put(mensagem("user", pergunta))
 
         val corpo = JSONObject()
         corpo.put("system_instruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", instrucoes))))
         corpo.put("contents", conversa)
 
+        val endereco = "https://generativelanguage.googleapis.com/v1beta/models/$modelo:generateContent"
         val conexao = URL(endereco).openConnection() as HttpURLConnection
         conexao.requestMethod = "POST"
+        conexao.connectTimeout = 10000
+        conexao.readTimeout = 20000
         conexao.doOutput = true
         conexao.setRequestProperty("Content-Type", "application/json")
         conexao.setRequestProperty("x-goog-api-key", BuildConfig.GEMINI_API_KEY)
