@@ -1,6 +1,7 @@
 package br.unifor.pulso.notificacoes
 
 import android.os.Bundle
+import android.text.format.DateUtils
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import br.unifor.pulso.R
@@ -9,7 +10,7 @@ import br.unifor.pulso.dados.Firebase
 import br.unifor.pulso.databinding.ItemNotificacaoBinding
 import br.unifor.pulso.databinding.TelaNotificacoesBinding
 
-data class Notificacao(val id: String, val titulo: String, val descricao: String, val tempo: String, val tipo: String, val lida: Boolean)
+data class Notificacao(val id: String, val titulo: String, val descricao: String, val data: Long, val tipo: String, val lida: Boolean)
 
 class TelaNotificacoes : AppCompatActivity() {
 
@@ -48,12 +49,13 @@ class TelaNotificacoes : AppCompatActivity() {
                         documento.id,
                         documento.getString("titulo") ?: "",
                         documento.getString("descricao") ?: "",
-                        documento.getString("tempo") ?: "",
+                        documento.getLong("data") ?: 0,
                         documento.getString("tipo") ?: "",
                         documento.getBoolean("lida") ?: false,
                     )
                     notificacoes.add(notificacao)
                 }
+                notificacoes.sortByDescending { it.data }
                 mostrarNotificacoes()
             }
     }
@@ -80,7 +82,7 @@ class TelaNotificacoes : AppCompatActivity() {
             val item = ItemNotificacaoBinding.inflate(layoutInflater, binding.listaNotificacoes, true)
             item.textoTitulo.text = notificacao.titulo
             item.textoDescricao.text = notificacao.descricao
-            item.textoTempo.text = notificacao.tempo
+            item.textoTempo.text = DateUtils.getRelativeTimeSpanString(notificacao.data)
 
             if (notificacao.tipo == "treino") {
                 item.icone.setImageResource(R.drawable.icone_halter)

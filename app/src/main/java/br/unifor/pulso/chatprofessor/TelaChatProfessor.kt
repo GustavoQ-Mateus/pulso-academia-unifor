@@ -41,6 +41,7 @@ class TelaChatProfessor : AppCompatActivity() {
                         val nome = documento.getString("nome") ?: ""
                         binding.textoNomeProfessor.text = "Prof. " + nome
                         binding.textoIniciaisProfessor.text = iniciais(nome)
+                        binding.textoCargoProfessor.text = documento.getString("cargo") ?: ""
                         return@addOnSuccessListener
                     }
                 }

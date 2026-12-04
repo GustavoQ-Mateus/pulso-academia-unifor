@@ -49,6 +49,7 @@
                 android:text="@string/professor_nome" />
 
             <TextView
+                android:id="@+id/textoCargoProfessor"
                 style="@style/Texto.Pulso.Legenda"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
